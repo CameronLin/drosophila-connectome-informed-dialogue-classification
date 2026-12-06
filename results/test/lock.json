@@ -1,0 +1,317 @@
+{
+  "dataset_version": "v2.0.0",
+  "dataset_sha256": {
+    "jsonl": "2217855d7d874b794063027b53abf79399dff184117f2ae8942bf52e6489c470",
+    "csv": "10c8826b49f115a9a82995e96f91eff46652a7c89eadf7c854c147f99cca16ec",
+    "taxonomy": "fbbbb7a945ecd0bebe23f7bfddc0e16f8b4c70fdfe21edb4acdf6772531db96c",
+    "manifest": "d60f97f9948da568fbdf9ff00953f088ddbc117ce99ed64ebc10a00b4cad87fb"
+  },
+  "candidates": [
+    "T2/G1/lda_to_svm",
+    "T2/G1/fly_a_distance_to_svm",
+    "T2/G1/fly_a_distance_supcon_to_svm",
+    "T2/G1/lda_to_fly_b",
+    "T2/G1/fly_a_distance_to_fly_b",
+    "T2/G1/fly_a_distance_supcon_to_fly_b",
+    "T2/G2/lda_to_svm",
+    "T2/G2/fly_a_distance_to_svm",
+    "T2/G2/fly_a_distance_supcon_to_svm",
+    "T2/G2/lda_to_fly_b",
+    "T2/G2/fly_a_distance_to_fly_b",
+    "T2/G2/fly_a_distance_supcon_to_fly_b",
+    "T4/G1/lda_to_svm",
+    "T4/G1/fly_a_distance_to_svm",
+    "T4/G1/fly_a_distance_supcon_to_svm",
+    "T4/G1/lda_to_fly_b",
+    "T4/G1/fly_a_distance_to_fly_b",
+    "T4/G1/fly_a_distance_supcon_to_fly_b",
+    "T4/G2/lda_to_svm",
+    "T4/G2/fly_a_distance_to_svm",
+    "T4/G2/fly_a_distance_supcon_to_svm",
+    "T4/G2/lda_to_fly_b",
+    "T4/G2/fly_a_distance_to_fly_b",
+    "T4/G2/fly_a_distance_supcon_to_fly_b",
+    "e5_logistic_regression",
+    "e5_mlp",
+    "e5_lda_logistic"
+  ],
+  "selection_rule": "選定的 Fly 模型 = 所有 *_to_fly_b 流程(任一 T、任一圖)中,三個 seed 平均 validation Macro-F1 最高者;同分依 T、圖、流程的順序。讀 test 之前固定;test 分數不改變選擇。",
+  "selected_fly_model": "T2/G2/fly_a_distance_supcon_to_fly_b",
+  "validation_macro_f1": {
+    "T2/G1/lda_to_svm": 0.913222578993904,
+    "T2/G1/fly_a_distance_to_svm": 0.8951800558130335,
+    "T2/G1/fly_a_distance_supcon_to_svm": 0.938059885292286,
+    "T2/G1/lda_to_fly_b": 0.8793412626254348,
+    "T2/G1/fly_a_distance_to_fly_b": 0.885467320336482,
+    "T2/G1/fly_a_distance_supcon_to_fly_b": 0.9140568567838815,
+    "T2/G2/lda_to_svm": 0.913222578993904,
+    "T2/G2/fly_a_distance_to_svm": 0.9222863330291564,
+    "T2/G2/fly_a_distance_supcon_to_svm": 0.9357020723613028,
+    "T2/G2/lda_to_fly_b": 0.8756127035400119,
+    "T2/G2/fly_a_distance_to_fly_b": 0.9006449020010705,
+    "T2/G2/fly_a_distance_supcon_to_fly_b": 0.9186867514137697,
+    "T4/G1/lda_to_svm": 0.913222578993904,
+    "T4/G1/fly_a_distance_to_svm": 0.8957966068506688,
+    "T4/G1/fly_a_distance_supcon_to_svm": 0.9142460404841125,
+    "T4/G1/lda_to_fly_b": 0.8233129093123286,
+    "T4/G1/fly_a_distance_to_fly_b": 0.8827355326881222,
+    "T4/G1/fly_a_distance_supcon_to_fly_b": 0.8826552227858486,
+    "T4/G2/lda_to_svm": 0.913222578993904,
+    "T4/G2/fly_a_distance_to_svm": 0.9042486915577848,
+    "T4/G2/fly_a_distance_supcon_to_svm": 0.904788049046199,
+    "T4/G2/lda_to_fly_b": 0.886003707112588,
+    "T4/G2/fly_a_distance_to_fly_b": 0.8985391572046696,
+    "T4/G2/fly_a_distance_supcon_to_fly_b": 0.8954018243625269
+  },
+  "checkpoints": {
+    "T2": {
+      "G1/fly_a_distance/seed-42.pt": {
+        "file_sha256": "c071b069c8af7862a0e40f79d27a0d2b02fa118b6b3429978bd8df4b05f3b419",
+        "state_sha256": "383c053354ab0d87ea67646e56b46ddfbd0b82abc47493bf4e081a9c97a875d9"
+      },
+      "G1/fly_a_distance/seed-1337.pt": {
+        "file_sha256": "22e68aaa2a87922f197cec8fbdd4b21adf40c71ade19e0360c605b08073b9b90",
+        "state_sha256": "6d8d714d918e57e4a1f1eb3326548864de30219e853a58325c3648fd67167ab0"
+      },
+      "G1/fly_a_distance/seed-2026.pt": {
+        "file_sha256": "441162d59fe2cfb44fab856aa3e9cd366091db8d8bbafe9b0c5229760eb8c36e",
+        "state_sha256": "c16d55f4be3dbc0ce620a6a2e847036bae3eb6e6e7157d21c9dcb806b1fcab9d"
+      },
+      "G1/fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "055bde46821e3f1f2239b219823aceb12ceb70770fd2137f0bf739d8c07cc8e1",
+        "state_sha256": "e8fc9ccfc1c6c555e33e9c9ba571556d78d48682c9bd48db8a2b22f89981da94"
+      },
+      "G1/fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "526f0abe8433d912a7ffe3276267ed2c660f19555e78a2dec4ee15358a5f259c",
+        "state_sha256": "a678b925078cf6120e0290734141f81932f1b41ff2038436bd3726f3aeb304ea"
+      },
+      "G1/fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "f0a599bd8f4ffc59c77a10ed2f7c0124b2718aebea3685cf635434790747a232",
+        "state_sha256": "8a3572a4689d50497877eba8ed649705b2b5c07b92cb86d464b275e10d69f664"
+      },
+      "G1/fly_b_on_lda/seed-42.pt": {
+        "file_sha256": "18dc27a6237385a3ff038adfb4136aadc55771db6d4fc05a3f2bcb52552cccad",
+        "state_sha256": "b993cacb60578da7b84a7a65a6664a99476ce47cfb2d27a50b640c8bcc33e4bf"
+      },
+      "G1/fly_b_on_lda/seed-1337.pt": {
+        "file_sha256": "ac2459611cc345816b8cd299c7957197dc796b69b5993a761869c8ea199796cc",
+        "state_sha256": "1829ba28d156afa124bd12558a928f6a65778fa32c63bce07f679b0c4a75ba4f"
+      },
+      "G1/fly_b_on_lda/seed-2026.pt": {
+        "file_sha256": "fc9bdae745a0b148f2130148244b6d06d6740a4f8d2e0d7c729aa130413fcea3",
+        "state_sha256": "30497fe69eb7e1ada9ef9538c21368b249080cda6167c506bda23da00664e65f"
+      },
+      "G1/fly_b_on_fly_a_distance/seed-42.pt": {
+        "file_sha256": "085f5470623bde4f7e2ec854f4b4163561a12a5d523c72ce45c6504bb4ad2731",
+        "state_sha256": "a1680a8a8cbf7262ff27a030b7e87ab16b34b030eedc73130de5fe610e2ac741"
+      },
+      "G1/fly_b_on_fly_a_distance/seed-1337.pt": {
+        "file_sha256": "ff653f523a7a45d9887d6fac9d99d353dd03c537dbf2bd5d66f1d9d66483ef33",
+        "state_sha256": "deeab127701adffc8baf3c4135bdde252237797073849dfb2aec2fc667c52197"
+      },
+      "G1/fly_b_on_fly_a_distance/seed-2026.pt": {
+        "file_sha256": "9cee1d795eaff07d695338b2a771b84466ffb270f23d8e541bdd0a41c15668fb",
+        "state_sha256": "9268d3f93d9fc99e31374345ddb38501b2232d2c41d7fc0174586795fc8c980d"
+      },
+      "G1/fly_b_on_fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "4091ac99b01f686b3a4e0e16b2ae691f06b368b14787cd6ea2df8e5fa65abd49",
+        "state_sha256": "fa00bf5428bfb148dfef0515eed5da380e72670d1feb2371c127089e272a6c1e"
+      },
+      "G1/fly_b_on_fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "39b752ac93b847297498205e2d6d73e7ab577e6b12e4437b2fc0e90493963d51",
+        "state_sha256": "c9ab3032e48927d307f21077c358bad5664120d248fee82122e2bcf658e7ec97"
+      },
+      "G1/fly_b_on_fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "ddb4166049a7cb0055254531a360269c841c4d2443edba84f770579b3ea60d19",
+        "state_sha256": "8542b83ec77fd2c2c4cf9e6d235525aec9178310e897cafb25dbe7e365544ce4"
+      },
+      "G2/fly_a_distance/seed-42.pt": {
+        "file_sha256": "6dd9c5d4b32e6a7acf9b0c27edd352add8640bb0f8bf9c0c46cd342b7296195f",
+        "state_sha256": "31fa52763162211dbcffb0c06f10643ef995f56808a23544cbdd6dbf4bb4952a"
+      },
+      "G2/fly_a_distance/seed-1337.pt": {
+        "file_sha256": "c970bb61d22298ba94aef63913e4c61a7c44ec1bb7aca7c7fa3776bde8d63538",
+        "state_sha256": "2935fa2ec0af4fec445a01d80812144b018f87a9246ceb276ed2a0f7e4c134a6"
+      },
+      "G2/fly_a_distance/seed-2026.pt": {
+        "file_sha256": "11776d96dc0752a93d74fd7b4b217bd04d57b978a163f2345bbdc02575b1a0f8",
+        "state_sha256": "f79ad9291790580401ac0619d28e490bc95b0ac82ae226898ac94777a538978c"
+      },
+      "G2/fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "2d3c1e1dedf67a06119457b3768747553b4d21d6fec3f3fdf91e3037d826bbbd",
+        "state_sha256": "15cb085451427aae77998680debcd64600b976123aad1cb8dc952cfaa3ff4cba"
+      },
+      "G2/fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "dd25d186c8e65ae4b2be872e4b45cf35660e6f5db8cc94bc9aed365d28f1a304",
+        "state_sha256": "7dd2f44226c2076955cddcd63608241a39d1bb713797efa259b47390cd85994e"
+      },
+      "G2/fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "dbdb4d4ec34fc4ceb18f7737c82d49f6a2a62241d46325f3886ae135ccd2d3ce",
+        "state_sha256": "b1856a0aa8e9cab28c36f83029ca55e1fe4957e6ceb0da14d0c3471dda8cd312"
+      },
+      "G2/fly_b_on_lda/seed-42.pt": {
+        "file_sha256": "057093b79878f2adeb6d0d201607bb89901802da643ad4f7f9a5632f5da2eec7",
+        "state_sha256": "f596c7b720124cef9f102dca3c2332c4cc207a5aa6e27aab709bfb47a2b99d32"
+      },
+      "G2/fly_b_on_lda/seed-1337.pt": {
+        "file_sha256": "97e5d2f0affd5f12fd57da67dc947a8f6593248b954bbbd39edd36ac7866c6b4",
+        "state_sha256": "51c6bebf480282ce4b6399d56bc2f1c3df688bf00f50a975973957327f77595c"
+      },
+      "G2/fly_b_on_lda/seed-2026.pt": {
+        "file_sha256": "26bc4856f41b46437318f642f2d1a8ba4e99ac55330be3dce04693eb8c54df6f",
+        "state_sha256": "fabb359cea55cd1e4439814d868921a5f2cad17b846b416ea46f637cfef7e922"
+      },
+      "G2/fly_b_on_fly_a_distance/seed-42.pt": {
+        "file_sha256": "2382f3612cef399b902b6e9c09a3117d1abf0a5247971093416358639a7ad49f",
+        "state_sha256": "612afbaa9f787ff2f57654200529ec9fd5f5544c867584fe31aef33beec5bf28"
+      },
+      "G2/fly_b_on_fly_a_distance/seed-1337.pt": {
+        "file_sha256": "96b82c35a724bcca6de39faaa9b765056495e5dfa74e71818a21de24995a443c",
+        "state_sha256": "ef0e403a0dedb1e379b2fd2a66a55a4e6de78ca5aba3fde88e2381434fd10649"
+      },
+      "G2/fly_b_on_fly_a_distance/seed-2026.pt": {
+        "file_sha256": "aa42eca84e454b7ead2f6c2069c9712760e5705d510d7aab6d5d30d15d203a8a",
+        "state_sha256": "35e0478d308539611ac51cf44bba8e8c04b5e651f48f0412c649af25018e1c08"
+      },
+      "G2/fly_b_on_fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "51ab1474064f2083c334c55348c2c4f89a11e7b75746fc47a404f8e71ee62a97",
+        "state_sha256": "df2519782ecac30cdc2e4e57644eef1c0cc1dcf671fb1659a910cf415347f4ae"
+      },
+      "G2/fly_b_on_fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "f4f8480c45b0aef652bfca410c747fbc1ef35d6c669477ded39bde50f0415b88",
+        "state_sha256": "cff623be78261bd7c3eb8ee1a46e932db187602ae06cd446eeb513520286cc1f"
+      },
+      "G2/fly_b_on_fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "fcf8d52670b4febd5ff339c28a6034ce116d76572ba666413c5f5c6c58ab2753",
+        "state_sha256": "d3f4f4ab81a71585b2c27578b402b4ec8b06375ad0fb31278720a200ccb87659"
+      }
+    },
+    "T4": {
+      "G1/fly_a_distance/seed-42.pt": {
+        "file_sha256": "03b2aa744dec725901a7a5da61e5aad72dc24163c4b66ef93a50b2c4fdf69cef",
+        "state_sha256": "aa1b762f200084f592b80f5bed94f6fb94133a2819a50a51bf51b2c42e29d103"
+      },
+      "G1/fly_a_distance/seed-1337.pt": {
+        "file_sha256": "d55ff9fe97d6e0873b1510060b3e08d890c08d59e1ac73d1d298b51d8d4989f1",
+        "state_sha256": "1f04544a5a18fd04bebee45b030b1593373b3353b38280f415ed7c4c4f954726"
+      },
+      "G1/fly_a_distance/seed-2026.pt": {
+        "file_sha256": "f9b38ba186f3be33050f9b65c899ce9ee1423213203e959c470dd8e78dba2c3d",
+        "state_sha256": "3eb17d45e8b39c43f3deb76899053977fda18d4f7820876ce1514aa1664e7a67"
+      },
+      "G1/fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "536111424978a4303d8e74937c70baef86f3352b95d0809b3f80c17889f6601f",
+        "state_sha256": "910ecd1287594ce0112b5a5fa9c8462f31057a3f9c3ad32b04f1b2fead747308"
+      },
+      "G1/fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "39ee46f9739819b976067f19ca4887adb7a91a5fa1be1c79a48b65f6d08cf566",
+        "state_sha256": "1162e5329808eb9c6a78d83521b6f17c836885d4d75ed67f1d4bf9722a908679"
+      },
+      "G1/fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "8a7d5aed90a16d976bdd24ee882454cddb1ffe717a79a9bb45efaf25b6ff5459",
+        "state_sha256": "53b121bee3ca3511fa94a14f73cd9187765323ff7869fb856390a97497e28eba"
+      },
+      "G1/fly_b_on_lda/seed-42.pt": {
+        "file_sha256": "2e9e13ed45e8c7ef65e6dd8509ebace27b4ce2611380f2f33418895bd199e586",
+        "state_sha256": "bc11024a6f0cf5eb648d531e18019212eb503d17fa65fde2fb256fb5e5d20344"
+      },
+      "G1/fly_b_on_lda/seed-1337.pt": {
+        "file_sha256": "8f0b4d73d80ee0f930e208061e7530d77f91d00f8458f1b952ccb1d4698856e8",
+        "state_sha256": "4c290617caf8afc7eecfb38ccaadb6022c5c010adcb703bf6dfc77bbdcbf79ef"
+      },
+      "G1/fly_b_on_lda/seed-2026.pt": {
+        "file_sha256": "ad713a600aa6abe3d12c04447b5c149ba209d138f92e20e000b498e854769856",
+        "state_sha256": "572edf2844887ee14c41f1850902d1aef44a67a9e229c4b6fbbc0e334919ded2"
+      },
+      "G1/fly_b_on_fly_a_distance/seed-42.pt": {
+        "file_sha256": "462e865be152b1e4aba3de5cf5c606e9c7ba836a14cad8ef4f64cea514baaa79",
+        "state_sha256": "b1286c3b918c085e1b03b89262ecdf927454d1be32a83b59e35283e4bc7d799c"
+      },
+      "G1/fly_b_on_fly_a_distance/seed-1337.pt": {
+        "file_sha256": "5620e7c33e5f09bb4a68c544fbdf23cc499abfc81ae4618184e2cb2a93cfe555",
+        "state_sha256": "3e160a500aba363c37bb07e441bc95e8caa90c6ab6f92c1a2abc2cb772ad8a22"
+      },
+      "G1/fly_b_on_fly_a_distance/seed-2026.pt": {
+        "file_sha256": "8f67e4babecd309d323793fd4bd027a4ae7580c244a449711b26c1d3d37285e6",
+        "state_sha256": "8217853334ff91ae867e5a458432355cc0573f9ac012785f5be273ff2ce94804"
+      },
+      "G1/fly_b_on_fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "283b8f1d3701c0e0f590ca174398f69c678869732188389ff1a2ba93a515c17a",
+        "state_sha256": "46272231b1a12479756bf7d73071c971379a143c49287bc75cd49d574fb35b39"
+      },
+      "G1/fly_b_on_fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "89115d75cbeefff1b5c71f8ab750d9a108523367aef4514c8cc0289750f8b687",
+        "state_sha256": "660aaf30d2b0f90d911ff86f8aa0985fd67b5b893a8ad321532fd9e8eb1df2b1"
+      },
+      "G1/fly_b_on_fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "5be6969dbff4be103970083d46006f2178233c38c7119f4bcb67a1ca7874d125",
+        "state_sha256": "3da90c690a4932586d3543f6566bf148ade228dd35847d7a9742dafe2407dcf3"
+      },
+      "G2/fly_a_distance/seed-42.pt": {
+        "file_sha256": "0d0fc91b9e554e00d0ddfd684fc1fa2b9f22e8405197b774d6f03fc345347a29",
+        "state_sha256": "7cfbc37e06787c9f780328916fca34a39ad4e525264763c0952fbf1f74323150"
+      },
+      "G2/fly_a_distance/seed-1337.pt": {
+        "file_sha256": "e5156f4613c46f8bfc5b5ff06f27b79d06c8a86c8047665ea66ff2c46a4018c4",
+        "state_sha256": "0f6b52df23844b5aa770bca296e2c091b76e21f5de0a39e5fdf97bc3b0f50445"
+      },
+      "G2/fly_a_distance/seed-2026.pt": {
+        "file_sha256": "c1bc916eb56e8a25bfc51c9105b0e4f75722ec875231b2cf16de20c0a25302c0",
+        "state_sha256": "674dbc1c473e4877994f3c677e82a437171e03b199385855346950f6736865b1"
+      },
+      "G2/fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "e96a6a50ce97f66c3e55de663a28c334c52e54a76296c6a9e1bd1e027a6d0fd1",
+        "state_sha256": "482cdd03010541c3265f28ec8ba2251458f945850017eed5da948e7f5cbee369"
+      },
+      "G2/fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "50c2366c584db77c8fc395a9dcccb8031440bd5a6eaf263c5132588d2670a927",
+        "state_sha256": "9bc435d5d2d0a4a908075cc119f0511a8fb245c8a801971408d121045c1568ac"
+      },
+      "G2/fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "504d9e2b9365714f96845cd50450977e5b0ec89627340a3ef9af2f4a5ef08900",
+        "state_sha256": "091718e61c1ed82f892e19fc6361e1ada975cd1a10bc2790f5ce661fdc97a9ed"
+      },
+      "G2/fly_b_on_lda/seed-42.pt": {
+        "file_sha256": "9101aac02446e44482540ef15986e44c311a58829f8a9b42d8fcf8a0896046ef",
+        "state_sha256": "fe547305d270aed2c1490ab3bab845f9e9a717f9a11d134d72698cf9897df670"
+      },
+      "G2/fly_b_on_lda/seed-1337.pt": {
+        "file_sha256": "ba98adc743e7e9920f84034141047ecc421cf3d4d64085af7341d2f6bb77b92b",
+        "state_sha256": "5712d37ca9bec070e2c6252d7766a7ca9dd5fa6e0f4c41b3ea590e1f27cf4352"
+      },
+      "G2/fly_b_on_lda/seed-2026.pt": {
+        "file_sha256": "0ec144b211e2e127032dcb82a0ad08aa317eb2e9cc7be4621196bee1674391a5",
+        "state_sha256": "60dbe20f65262dd11a35209092b31a38743253e4b4f2600cdbd21d4ad2f39341"
+      },
+      "G2/fly_b_on_fly_a_distance/seed-42.pt": {
+        "file_sha256": "c94e948a628eb1e2b22e22d3ad83074e165f2437b3e76f3dba0c66a248eb0374",
+        "state_sha256": "a42265702d44cfd344f8cb8190af893eeb99e27da8a1c1affc5290dc61b53134"
+      },
+      "G2/fly_b_on_fly_a_distance/seed-1337.pt": {
+        "file_sha256": "0adfdc0167e066d388198b9a54b19a7ce7d991483a7849dd92546ccbe5a53d3e",
+        "state_sha256": "1133bdcdd676d040b1e804429a9a6a5a33c4582bb1c3e16ba9f2767f94925ae6"
+      },
+      "G2/fly_b_on_fly_a_distance/seed-2026.pt": {
+        "file_sha256": "23e30c8f09395ac7ee4919c017104a72b4149e589ab38fd5a15e52ec7b7ab1a5",
+        "state_sha256": "9a15f4a79b7c35340369056a839a1f6f8d010f7f17a5195d40529f2354b3b30b"
+      },
+      "G2/fly_b_on_fly_a_distance_supcon/seed-42.pt": {
+        "file_sha256": "783cfa782ffab7fc5e98348508a88926cff1da698173a4cf50f07e10e59ba078",
+        "state_sha256": "879b826c358cb8e2c6c7a06bae79f460cedce41e3664af2ce18938663a127f61"
+      },
+      "G2/fly_b_on_fly_a_distance_supcon/seed-1337.pt": {
+        "file_sha256": "6488bcc9fcf711c4a3fbb4e6cd587ee6302493ebbd266720a7c5ec5acb3f916d",
+        "state_sha256": "dd65aa843220621b8a4cec2f188754e6a96c74eed1e14abdce0d8e4f54b91452"
+      },
+      "G2/fly_b_on_fly_a_distance_supcon/seed-2026.pt": {
+        "file_sha256": "4ddd919906b3e0c282c219ffb0fb70299109ed292b2f94e671bf480e600aeb8b",
+        "state_sha256": "1fa640266b0a344ed64e68499c19975371f465a7f8bbd033fd352c6370fd5fec"
+      }
+    },
+    "e5_logistic_regression": "5980704a8c47d91e489f831908d1d2d9cecf0c5b557228a385e67180e67dfa08",
+    "e5_mlp": "58f49252ed9e4252bfb4e0e6d75cbca009a818f76ceef590b616684c8131c916",
+    "e5_lda_logistic": "84198f2042c1badf6117f5dcea7be82c5cf71dd674727e18916943475a29fd0e"
+  },
+  "configuration_fingerprint": "1945ae280e9c40c23e96707111599ae769a8a9ec0ef395ffea5c8ecbf29f3eb5",
+  "locked_at_utc": "2026-12-01T15:52:34.972992+00:00"
+}

@@ -1,0 +1,324 @@
+const COPY = {
+  en: {
+    skipLink: "Skip to content", navStudy: "Study", navMethod: "Method", navResults: "Results", navReproduce: "Reproduce", viewCode: "View code",
+    eyebrow: "REPRODUCIBLE RESEARCH PROJECT", heroTitleA: "Drosophila connectome-", heroTitleB: "informed dialogue", heroTitleC: "classification.",
+    heroDescription: "A reproducibility study using synthetic Taiwanese 1999 customer-service dialogues to examine graph-informed text classification.",
+    exploreResults: "Explore results", openRepository: "Open repository", syntheticNote: "Synthetic benchmark · not a real-world service evaluation",
+    networkLabel: "SIGNED CONNECTOME SUBGRAPH", networkLive: "LIVE VIEW", inputNodes: "INPUT", outputNodes: "READOUT", networkToggleHint: "toggle below",
+    excitatory: "Excitatory", inhibitory: "Inhibitory", visualCaption: "500 neurons · 6,691 directed connections · 1 in 4 edges shown · deterministic layout",
+    projectIdentifier: "TAIPEI 1999 · DATASET V2.0.0", scrollToExplore: "SCROLL TO EXPLORE", studyIdentifier: "G1 / G2 · T = 2 / 4",
+    studyKicker: "THE STUDY", studyTitle: "Can a connectome shape a text classifier?",
+    studyLead: "This project adapts the wiring of a fruit-fly central nervous system into a sparse computational graph, then uses that graph to transform text features and classify synthetic public-service calls.",
+    studyDetail: "The experiment compares two graph variants: G1 treats every connection as excitatory; G2 assigns fixed signs from neurotransmitter labels. Message passing runs for two or four steps, with text embeddings and conventional models as references.",
+    researchQuestion: "Does preserving signed connectome structure change classification quality across model depth?",
+    statNeurons: "neurons in each subgraph", statEdges: "directed connections", statShared: "shared by G1 and G2", statCalls: "synthetic dialogues", statDimensions: "embedding dimensions",
+    methodKicker: "METHOD", methodTitle: "From dialogue to graph readout.", methodIntro: "A compact pipeline separates language representation, graph propagation and classification.",
+    step1Title: "Synthetic dialogues", step1Body: "1,000 generated transcripts across five municipal-service categories. A fixed split reserves 700 for training and 150 for validation.",
+    step2Title: "Text representation", step2Body: "The multilingual E5-small encoder maps each transcript to a 384-dimensional vector. Baselines classify these features directly.",
+    step3Title: "Connectome core", step3Body: "A 500-neuron MaleCNS-derived graph passes signals for T = 2 or T = 4 steps. Fly A learns a 32-dimensional representation.",
+    step4Title: "Five-way readout", step4Body: "Fly B or an SVM reads graph representations and predicts one of five service-request categories. Macro-F1 is reported.",
+    categoriesLabel: "FIVE CATEGORIES", category1: "Sidewalk maintenance", category2: "Road defects", category3: "Park maintenance", category4: "Waste-truck service", category5: "Street cleaning",
+    resultsKicker: "RESULTS", resultsTitle: "Compare the full model set.", resultsIntro: "Macro-F1 across both graph variants, message-passing depths and embedding baselines.",
+    depthLabel: "MESSAGE-PASSING DEPTH", splitLabel: "DATA SPLIT", validationLabel: "Validation", testLabel: "Original test", chartEyebrow: "FIVE-CLASS CLASSIFICATION", metricMacroF1: "Macro-F1 score", referenceModel: "Reference",
+    loadingResults: "Loading project results…", validationCaption: "Validation scores are mean ± sample SD across three seeds. Higher is better.",
+    testCaption: "Original one-time test scores are reported as recorded. Baselines are single fitted models; graph models report the recorded seed mean ± SD.",
+    testCaveat: "The test split was evaluated once in the original experiment after model selection. The current reproduction reran training and validation; it did not reopen the test set.",
+    interpretationNote: "On validation, E5 logistic regression reached 0.953 Macro-F1. Graph-model results vary by objective, readout and depth; no single score captures the comparison.",
+    resultFootnote: "Data: Claude-generated synthetic transcripts; automatic quality checks passed, no human review. Results do not estimate real-world Taipei 1999 service performance.", fullReportLink: "Read the full report ↗",
+    reproduceKicker: "REPRODUCIBILITY", reproduceTitle: "Built to be retraced.", reproduceIntro: "The repository includes the scripts, dataset split, source hashes and reports needed to follow the experiment.",
+    reproStep1Title: "Download and verify sources", reproStep1Body: "MaleCNS v1.0 and the pinned multilingual E5 snapshot are checked against recorded SHA-256 hashes.",
+    reproStep2Title: "Build the signed subgraphs", reproStep2Body: "A fixed hash-seeded selection procedure produces the same 500-neuron G1 and G2 subgraphs.",
+    reproStep3Title: "Run and compare", reproStep3Body: "The numbered scripts run from source preparation through validation, with a verifier for saved results.",
+    environmentLabel: "REPRODUCTION ENVIRONMENT", computeLabel: "Approx. disk space", runLabel: "Run the pipeline", readInstructions: "Read run instructions",
+    runNote: "The full replay takes about 1.5–2 hours sequentially on the original setup.", sourcesKicker: "DATA & CITATIONS",
+    citationText: "Connectome data: Berg et al., Cell (2026), MaleCNS v1.0, CC BY 4.0. The synthetic-dialogue taxonomy is based on Taipei City open-data categories. Glutamate sign choice follows Shiu et al., Nature (2024).",
+    footerMark: "CONNECTOME STUDY", footerText: "An independent computational experiment. Interpret findings within the limits of its synthetic data and reproduction scope.", backToTop: "Back to top",
+    noResults: "Project result data could not be loaded. See the repository report for full tables.", nSeeds: "3 seeds", graphFree: "graph-independent", baseline: "baseline", connectomeBased: "connectome model",
+    graphGroupLabel: "Choose graph variant", depthGroupLabel: "Select message passing depth", splitGroupLabel: "Select evaluation split", networkAria: "Schematic visualization of the 500-neuron subgraph", pageTitle: "Drosophila Connectome-Informed Dialogue Classification"
+  },
+  zh: {
+    skipLink: "跳至主要內容", navStudy: "研究問題", navMethod: "方法", navResults: "結果", navReproduce: "重現方式", viewCode: "查看程式",
+    eyebrow: "可重現研究專案", heroTitleA: "果蠅連接組引導的", heroTitleB: "合成對話分類", heroTitleC: "重現研究。",
+    heroDescription: "使用合成的臺北 1999 客服對話，研究連接組圖結構如何參與文字分類，並整理完整重現流程。",
+    exploreResults: "查看實驗結果", openRepository: "開啟程式庫", syntheticNote: "合成資料基準 · 不代表真實服務表現",
+    networkLabel: "帶正負號的連接組子圖", networkLive: "即時圖示", inputNodes: "輸入點", outputNodes: "讀出點", networkToggleHint: "可在下方切換",
+    excitatory: "興奮性", inhibitory: "抑制性", visualCaption: "500 個神經元 · 6,691 條有向連接 · 顯示四分之一連線 · 確定性示意排版",
+    projectIdentifier: "臺北 1999 · 資料集 V2.0.0", scrollToExplore: "向下瀏覽", studyIdentifier: "G1 / G2 · T = 2 / 4",
+    studyKicker: "研究問題", studyTitle: "連接組結構能塑造文字分類器嗎？",
+    studyLead: "本專案將果蠅中樞神經系統的連線轉為稀疏計算圖，再以此圖轉換文字特徵，分類合成的公共服務通話。",
+    studyDetail: "實驗比較兩種圖：G1 將所有連線視為興奮性；G2 則依神經傳導物質標籤固定正負號。訊號傳遞分別執行兩步或四步，並與文字嵌入及傳統模型比較。",
+    researchQuestion: "保留連接組的正負號結構，會否隨傳遞深度改變分類品質？",
+    statNeurons: "每個子圖的神經元數", statEdges: "條有向連接", statShared: "G1 與 G2 共用拓樸", statCalls: "筆合成對話", statDimensions: "文字向量維度",
+    methodKicker: "方法", methodTitle: "從對話到圖上的分類讀出。", methodIntro: "流程分開處理文字表示、圖訊號傳遞與分類。",
+    step1Title: "合成對話", step1Body: "1,000 筆逐字稿，涵蓋五種市政服務類別。固定切分為 700 筆訓練、150 筆驗證及 150 筆測試。",
+    step2Title: "文字表示", step2Body: "multilingual E5-small 將每筆逐字稿編碼成 384 維向量；基準模型直接用這些特徵分類。",
+    step3Title: "連接組核心", step3Body: "以 MaleCNS 建立 500 神經元圖，訊號傳遞 T=2 或 T=4 步；Fly A 學出 32 維表示。",
+    step4Title: "五類讀出", step4Body: "Fly B 或 SVM 根據圖表示預測五種服務類別，並以 Macro-F1 評估。",
+    categoriesLabel: "五種類別", category1: "人行道維護", category2: "道路鋪面缺失", category3: "公園一般維護", category4: "垃圾車服務", category5: "街道清潔",
+    resultsKicker: "實驗結果", resultsTitle: "比較完整模型組合。", resultsIntro: "比較兩種圖、不同訊號傳遞深度與文字嵌入基準的 Macro-F1。",
+    depthLabel: "訊號傳遞深度", splitLabel: "資料切分", validationLabel: "驗證集", testLabel: "原始測試集", chartEyebrow: "五類分類", metricMacroF1: "Macro-F1 分數", referenceModel: "參考模型",
+    loadingResults: "正在載入專案結果…", validationCaption: "驗證分數為三個隨機種子的平均值 ± 樣本標準差；分數越高越好。",
+    testCaption: "原始的一次性測試分數依紀錄呈現。基準模型為單一訓練結果；圖模型顯示紀錄中的種子平均值 ± 標準差。",
+    testCaveat: "原始實驗在完成選模後只評估過一次測試集。本次重現重新執行訓練與驗證，沒有再次讀取測試集。",
+    interpretationNote: "驗證集中，E5 邏輯迴歸的 Macro-F1 為 0.953。圖模型結果會隨訓練目標、讀出方式與傳遞深度而變，應查看完整比較。",
+    resultFootnote: "資料為 Claude 生成的合成逐字稿，通過自動品質檢查但未經人工複核；結果不代表臺北 1999 真實業務表現。", fullReportLink: "閱讀完整報告 ↗",
+    reproduceKicker: "可重現性", reproduceTitle: "每一步都有跡可循。", reproduceIntro: "程式庫包含執行腳本、固定資料切分、來源雜湊與結果報告，可依序重現實驗。",
+    reproStep1Title: "下載並驗證來源", reproStep1Body: "MaleCNS v1.0 與固定版本的 multilingual E5 依記錄的 SHA-256 雜湊檢查。",
+    reproStep2Title: "建立正負號子圖", reproStep2Body: "固定雜湊起點與選取程序，可重複產生相同的 500 神經元 G1、G2 子圖。",
+    reproStep3Title: "執行並比對", reproStep3Body: "依編號腳本從來源準備一路執行到驗證，並以驗證工具對照已保存的結果。",
+    environmentLabel: "重現環境", computeLabel: "約需磁碟空間", runLabel: "執行流程", readInstructions: "閱讀執行說明",
+    runNote: "依原始環境順序執行完整流程約需 1.5–2 小時。", sourcesKicker: "資料與引用",
+    citationText: "連接組資料：Berg 等人，Cell（2026），MaleCNS v1.0，CC BY 4.0。合成對話分類參考臺北市開放資料；麩胺酸正負號設定參考 Shiu 等人，Nature（2024）。",
+    footerMark: "連接組研究", footerText: "本專案為獨立計算實驗，結果應依合成資料與重現範圍審慎解讀。", backToTop: "回到頂端",
+    noResults: "無法載入專案結果，完整數值請見程式庫報告。", nSeeds: "3 個種子", graphFree: "不使用圖結構", baseline: "基準模型", connectomeBased: "連接組模型",
+    graphGroupLabel: "選擇圖結構版本", depthGroupLabel: "選擇訊號傳遞深度", splitGroupLabel: "選擇評估資料切分", networkAria: "500 神經元子圖的示意圖", pageTitle: "果蠅連接組引導的合成對話分類研究"
+  }
+};
+
+const METHODS = [
+  { key: "e5_logistic_regression", kind: "baseline", en: "E5 → Logistic regression", zh: "E5 → 邏輯迴歸" },
+  { key: "e5_mlp", kind: "baseline", en: "E5 → MLP", zh: "E5 → MLP" },
+  { key: "e5_lda_logistic", kind: "baseline", en: "E5 → LDA → Logistic regression", zh: "E5 → LDA → 邏輯迴歸" },
+  { key: "lda_to_svm", kind: "reference", en: "LDA → SVM", zh: "LDA → SVM" },
+  { key: "fly_a_distance_to_svm", kind: "graph", en: "Fly A (distance) → SVM", zh: "Fly A（distance）→ SVM" },
+  { key: "fly_a_distance_supcon_to_svm", kind: "graph", en: "Fly A (distance + SupCon) → SVM", zh: "Fly A（distance + SupCon）→ SVM" },
+  { key: "lda_to_fly_b", kind: "graph", en: "LDA → Fly B", zh: "LDA → Fly B" },
+  { key: "fly_a_distance_to_fly_b", kind: "graph", en: "Fly A (distance) → Fly B", zh: "Fly A（distance）→ Fly B" },
+  { key: "fly_a_distance_supcon_to_fly_b", kind: "graph", en: "Fly A (distance + SupCon) → Fly B", zh: "Fly A（distance + SupCon）→ Fly B" }
+];
+
+// Keep this in sync with the repository's default branch if it is not `main`.
+const SOURCE_BRANCH = "main";
+
+let locale = "en";
+let reportData;
+let graphData;
+let activeDepth = "T2";
+let activeSplit = "validation";
+let activeGraph = "G1";
+
+function translatePage() {
+  document.documentElement.lang = locale === "zh" ? "zh-Hant" : "en";
+  document.title = COPY[locale].pageTitle;
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const value = COPY[locale][element.dataset.i18n];
+    if (value) element.textContent = value;
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    const value = COPY[locale][element.dataset.i18nAria];
+    if (value) element.setAttribute("aria-label", value);
+  });
+  const languageToggle = document.getElementById("language-toggle");
+  languageToggle.textContent = locale === "en" ? "繁中" : "EN";
+  languageToggle.setAttribute("aria-label", locale === "en" ? "切換為繁體中文" : "Switch to English");
+  renderResults();
+}
+
+function sampleStats(values) {
+  const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  if (values.length < 2) return { mean, sd: 0 };
+  const variance = values.reduce((sum, value) => sum + ((value - mean) ** 2), 0) / (values.length - 1);
+  return { mean, sd: Math.sqrt(variance) };
+}
+
+function metricFor(method, graph) {
+  if (!reportData) return null;
+  if (activeSplit === "validation") {
+    if (method.kind === "baseline") return { mean: reportData.baselines_validation[method.key], sd: 0 };
+    const values = reportData.tuning[activeDepth][graph].validation_macro_f1[method.key];
+    return values ? sampleStats(values) : null;
+  }
+  const lookup = method.kind === "baseline" ? method.key : `${activeDepth}/${graph}/${method.key}`;
+  return reportData.test.macro_f1[lookup] || null;
+}
+
+function scoreText(metric) {
+  if (!metric) return "—";
+  const mean = metric.mean.toFixed(3);
+  if (!metric.sd) return mean;
+  return `${mean} ± ${metric.sd.toFixed(3)}`;
+}
+
+function makeSeries(metric, seriesName, localeKey, fillClass) {
+  if (!metric) return "";
+  const scoreLabel = scoreText(metric);
+  const percent = Math.max(0, Math.min(100, metric.mean * 100));
+  const seedHint = activeSplit === "validation" && metric.sd ? ` · ${COPY[locale].nSeeds}` : "";
+  const label = localeKey ? COPY[locale][localeKey] : seriesName;
+  return `<div class="metric-line" title="${label}: ${scoreLabel}${seedHint}"><span class="metric-name ${fillClass}">${label}</span><span class="metric-track"><span class="metric-fill ${fillClass}" style="width:${percent.toFixed(2)}%"></span></span><span class="metric-score">${scoreLabel}</span></div>`;
+}
+
+function renderResults() {
+  const chart = document.getElementById("results-chart");
+  if (!chart) return;
+  if (!reportData) {
+    chart.innerHTML = `<p class="loading-message">${COPY[locale].loadingResults}</p>`;
+    return;
+  }
+  const graphOneText = "G1";
+  const graphTwoText = "G2";
+  const rows = METHODS.map((method) => {
+    const label = method[locale];
+    let series = "";
+    let detail = "";
+    if (method.kind === "baseline") {
+      detail = COPY[locale].baseline;
+      series = makeSeries(metricFor(method), COPY[locale].referenceModel, "", "ref");
+    } else if (method.kind === "reference") {
+      detail = COPY[locale].graphFree;
+      series = makeSeries(metricFor(method, "G1"), COPY[locale].referenceModel, "", "ref");
+    } else {
+      detail = COPY[locale].connectomeBased;
+      series = makeSeries(metricFor(method, "G1"), graphOneText, "", "g1") + makeSeries(metricFor(method, "G2"), graphTwoText, "", "g2");
+    }
+    return `<article class="chart-row"><div class="chart-method">${label}<small>${detail}</small></div><div class="chart-series">${series}</div></article>`;
+  }).join("");
+  chart.innerHTML = rows || `<p class="chart-error">${COPY[locale].noResults}</p>`;
+  const caption = document.getElementById("chart-caption");
+  caption.textContent = activeSplit === "validation" ? COPY[locale].validationCaption : COPY[locale].testCaption;
+}
+
+function seededUnit(value) {
+  let number = value >>> 0;
+  number = Math.imul(number ^ (number >>> 16), 0x7feb352d);
+  number = Math.imul(number ^ (number >>> 15), 0x846ca68b);
+  number ^= number >>> 16;
+  return (number >>> 0) / 4294967296;
+}
+
+function drawNetwork() {
+  const canvas = document.getElementById("network-canvas");
+  if (!canvas || !graphData) return;
+  const bounds = canvas.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(bounds.width * dpr);
+  canvas.height = Math.round(bounds.height * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, bounds.width, bounds.height);
+
+  const ids = graphData.node_ids;
+  const cx = bounds.width / 2;
+  const cy = bounds.height / 2;
+  const radiusX = bounds.width * .39;
+  const radiusY = bounds.height * .43;
+  const signs = new Map(graphData.node_signs.map(([id, sign]) => [id, activeGraph === "G1" ? 1 : sign]));
+  const inputIds = new Set(graphData.input_node_ids);
+  const outputIds = new Set(graphData.output_node_ids);
+  const positions = new Map();
+  ids.forEach((id, index) => {
+    const angle = index * 2.399963229728653;
+    const radial = Math.sqrt((index + .5) / ids.length);
+    const jitter = (seededUnit(id) - .5) * .08;
+    positions.set(id, {
+      x: cx + Math.cos(angle) * radiusX * (radial + jitter),
+      y: cy + Math.sin(angle) * radiusY * (radial + jitter)
+    });
+  });
+
+  const sampleStride = 4;
+  graphData.edges.forEach(([source, target, weight], index) => {
+    if (index % sampleStride !== 0) return;
+    const start = positions.get(source);
+    const end = positions.get(target);
+    if (!start || !end) return;
+    const inhibitory = signs.get(source) < 0;
+    ctx.beginPath();
+    ctx.moveTo(start.x, start.y);
+    ctx.lineTo(end.x, end.y);
+    ctx.strokeStyle = activeGraph === "G2"
+      ? (inhibitory ? "rgba(239, 139, 112, .13)" : "rgba(94, 163, 222, .14)")
+      : "rgba(94, 163, 222, .15)";
+    ctx.lineWidth = .32 + Math.min(1.2, Math.log1p(weight) * .15);
+    ctx.stroke();
+  });
+
+  ids.forEach((id) => {
+    const point = positions.get(id);
+    const sign = signs.get(id);
+    const isInput = inputIds.has(id);
+    const isOutput = outputIds.has(id);
+    const radius = isInput || isOutput ? 2.3 : 1.2;
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = isInput ? "#e5b64e" : isOutput ? "#e77d5d" : sign < 0 && activeGraph === "G2" ? "#ec9075" : "#76b7eb";
+    ctx.globalAlpha = isInput || isOutput ? .95 : .78;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+function connectRepositoryLinks() {
+  const host = window.location.hostname;
+  const githubHost = host.endsWith(".github.io");
+  const owner = githubHost ? host.slice(0, -".github.io".length) : "";
+  const repository = window.location.pathname.split("/").filter(Boolean)[0] || "";
+  const base = githubHost && repository ? `https://github.com/${owner}/${repository}` : "https://github.com";
+  document.querySelectorAll("[data-repo-link]").forEach((link) => { link.href = base; });
+  document.querySelectorAll("[data-repo-path]").forEach((link) => { link.href = `${base}/blob/${SOURCE_BRANCH}/${link.dataset.repoPath}`; });
+}
+
+async function loadSiteData() {
+  try {
+    const [reportResponse, graphResponse] = await Promise.all([
+      fetch("./data/report-results.json"),
+      fetch("./data/subgraph-g2.json")
+    ]);
+    if (!reportResponse.ok || !graphResponse.ok) throw new Error("Unable to load site data.");
+    [reportData, graphData] = await Promise.all([reportResponse.json(), graphResponse.json()]);
+    renderResults();
+    drawNetwork();
+  } catch (error) {
+    const chart = document.getElementById("results-chart");
+    if (chart) chart.innerHTML = `<p class="chart-error">${COPY[locale].noResults}</p>`;
+    const canvas = document.getElementById("network-canvas");
+    if (canvas) canvas.setAttribute("aria-label", COPY[locale].noResults);
+  }
+}
+
+document.getElementById("language-toggle").addEventListener("click", () => {
+  locale = locale === "en" ? "zh" : "en";
+  translatePage();
+});
+
+document.querySelectorAll(".result-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    activeDepth = button.dataset.depth;
+    document.querySelectorAll(".result-toggle").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderResults();
+  });
+});
+
+document.querySelectorAll(".split-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    activeSplit = button.dataset.split;
+    document.querySelectorAll(".split-toggle").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderResults();
+  });
+});
+
+document.querySelectorAll(".graph-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    activeGraph = button.dataset.graph;
+    document.querySelectorAll(".graph-toggle").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    drawNetwork();
+  });
+});
+
+window.addEventListener("resize", drawNetwork, { passive: true });
+connectRepositoryLinks();
+translatePage();
+loadSiteData();

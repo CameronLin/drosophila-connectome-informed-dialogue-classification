@@ -1,0 +1,4312 @@
+{
+  "created_at_utc": "2026-12-01T15:47:43.836815+00:00",
+  "status": "validation_complete",
+  "dataset_version": "v2.0.0",
+  "dataset_sha256": {
+    "jsonl": "2217855d7d874b794063027b53abf79399dff184117f2ae8942bf52e6489c470",
+    "csv": "10c8826b49f115a9a82995e96f91eff46652a7c89eadf7c854c147f99cca16ec",
+    "taxonomy": "fbbbb7a945ecd0bebe23f7bfddc0e16f8b4c70fdfe21edb4acdf6772531db96c",
+    "manifest": "d60f97f9948da568fbdf9ff00953f088ddbc117ce99ed64ebc10a00b4cad87fb"
+  },
+  "split_counts": {
+    "train": 700,
+    "validation": 150,
+    "test": 0
+  },
+  "fold_sizes": {
+    "0": 149,
+    "1": 150,
+    "2": 153,
+    "3": 118,
+    "4": 130
+  },
+  "settings": {
+    "steps": 4,
+    "objectives": [
+      "distance",
+      "distance_supcon"
+    ],
+    "supcon_lambda": 1.0,
+    "supcon_temperature": 0.1,
+    "learning_rates": [
+      0.001,
+      0.003,
+      0.01
+    ],
+    "max_epochs": 200,
+    "patience": 25,
+    "folds": 5,
+    "seeds": [
+      42,
+      1337,
+      2026
+    ]
+  },
+  "by_graph": {
+    "G1": {
+      "cv_fly_a": {
+        "distance": {
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.906685210106031,
+              0.9170629279157113,
+              0.9125647815278704
+            ],
+            "mean": 0.9121043065165376,
+            "selected_epochs": [
+              62,
+              106,
+              105,
+              82,
+              50,
+              107,
+              70,
+              50,
+              112,
+              102,
+              78,
+              71,
+              74,
+              59,
+              72
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.9084309972933946,
+              0.8902379212394684,
+              0.9180257468798991
+            ],
+            "mean": 0.9055648884709208,
+            "selected_epochs": [
+              47,
+              95,
+              93,
+              55,
+              81,
+              76,
+              50,
+              52,
+              91,
+              78,
+              46,
+              71,
+              86,
+              32,
+              57
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9050371121388945,
+              0.8882339882339882,
+              0.9124944859708506
+            ],
+            "mean": 0.9019218621145777,
+            "selected_epochs": [
+              84,
+              82,
+              58,
+              51,
+              130,
+              99,
+              40,
+              42,
+              68,
+              141,
+              18,
+              36,
+              72,
+              51,
+              130
+            ]
+          }
+        },
+        "distance_supcon": {
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.9132190089517611,
+              0.9512053857333947,
+              0.9220475061304271
+            ],
+            "mean": 0.9288239669385275,
+            "selected_epochs": [
+              13,
+              26,
+              8,
+              4,
+              15,
+              44,
+              22,
+              19,
+              18,
+              6,
+              35,
+              42,
+              16,
+              17,
+              6
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.9199046946094279,
+              0.9409129712247573,
+              0.9446744832637242
+            ],
+            "mean": 0.9351640496993031,
+            "selected_epochs": [
+              20,
+              19,
+              3,
+              12,
+              15,
+              27,
+              21,
+              23,
+              11,
+              8,
+              33,
+              24,
+              4,
+              6,
+              3
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9382804460713656,
+              0.9363245884086874,
+              0.9400893074928234
+            ],
+            "mean": 0.9382314473242922,
+            "selected_epochs": [
+              35,
+              19,
+              8,
+              4,
+              7,
+              6,
+              22,
+              23,
+              10,
+              7,
+              19,
+              8,
+              3,
+              10,
+              3
+            ]
+          }
+        }
+      },
+      "cv_fly_b": {
+        "lda": {
+          "svm_oof_macro_f1_by_seed": [
+            0.8532250037952492,
+            0.8532250037952492,
+            0.8532250037952492
+          ],
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.8370810376070363,
+              0.8331183947188059,
+              0.8041516215846535
+            ],
+            "mean": 0.8247836846368318,
+            "selected_epochs": [
+              43,
+              31,
+              24,
+              23,
+              41,
+              116,
+              71,
+              38,
+              51,
+              53,
+              26,
+              66,
+              20,
+              37,
+              35
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.8504026572243287,
+              0.8326689982356033,
+              0.8044125846800603
+            ],
+            "mean": 0.8291614133799974,
+            "selected_epochs": [
+              19,
+              12,
+              35,
+              8,
+              10,
+              72,
+              23,
+              30,
+              17,
+              28,
+              17,
+              11,
+              9,
+              13,
+              11
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.8561459338112108,
+              0.834136483982404,
+              0.8113060167616511
+            ],
+            "mean": 0.833862811518422,
+            "selected_epochs": [
+              12,
+              3,
+              12,
+              3,
+              5,
+              40,
+              8,
+              72,
+              5,
+              13,
+              6,
+              11,
+              4,
+              4,
+              1
+            ]
+          }
+        },
+        "fly_a_distance": {
+          "svm_oof_macro_f1_by_seed": [
+            0.906685210106031,
+            0.9170629279157113,
+            0.9125647815278704
+          ],
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.8869535023465845,
+              0.9083276680396895,
+              0.9050647994177347
+            ],
+            "mean": 0.9001153232680029,
+            "selected_epochs": [
+              162,
+              41,
+              44,
+              61,
+              98,
+              39,
+              52,
+              91,
+              99,
+              159,
+              93,
+              91,
+              163,
+              77,
+              74
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.9081141036688882,
+              0.9199739205638486,
+              0.9253870248286464
+            ],
+            "mean": 0.9178250163537944,
+            "selected_epochs": [
+              71,
+              14,
+              58,
+              66,
+              130,
+              78,
+              55,
+              57,
+              59,
+              38,
+              49,
+              38,
+              54,
+              29,
+              90
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9201498228776315,
+              0.9283985250625625,
+              0.9286135459914883
+            ],
+            "mean": 0.9257206313105607,
+            "selected_epochs": [
+              54,
+              36,
+              27,
+              19,
+              32,
+              40,
+              17,
+              16,
+              22,
+              17,
+              14,
+              29,
+              14,
+              26,
+              48
+            ]
+          }
+        },
+        "fly_a_distance_supcon": {
+          "svm_oof_macro_f1_by_seed": [
+            0.9382804460713656,
+            0.9363245884086874,
+            0.9400893074928234
+          ],
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.9285306869019827,
+              0.9308345831397755,
+              0.9251656277206374
+            ],
+            "mean": 0.9281769659207986,
+            "selected_epochs": [
+              50,
+              32,
+              48,
+              36,
+              31,
+              38,
+              42,
+              103,
+              71,
+              18,
+              35,
+              48,
+              79,
+              43,
+              137
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.9383728955160546,
+              0.9281624756726268,
+              0.92667148634094
+            ],
+            "mean": 0.9310689525098738,
+            "selected_epochs": [
+              23,
+              11,
+              11,
+              70,
+              71,
+              33,
+              28,
+              27,
+              25,
+              7,
+              16,
+              63,
+              54,
+              28,
+              68
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9428826667434193,
+              0.9256462875800157,
+              0.933943296204097
+            ],
+            "mean": 0.9341574168425106,
+            "selected_epochs": [
+              10,
+              11,
+              43,
+              11,
+              26,
+              6,
+              10,
+              10,
+              5,
+              2,
+              6,
+              38,
+              53,
+              5,
+              200
+            ]
+          }
+        }
+      },
+      "chosen_learning_rate": {
+        "fly_a": {
+          "distance": 0.001,
+          "distance_supcon": 0.01
+        },
+        "fly_b": {
+          "lda": 0.01,
+          "fly_a_distance": 0.01,
+          "fly_a_distance_supcon": 0.01
+        }
+      },
+      "final_epochs": {
+        "fly_a": {
+          "distance": 74,
+          "distance_supcon": 8
+        },
+        "fly_b": {
+          "lda": 6,
+          "fly_a_distance": 26,
+          "fly_a_distance_supcon": 10
+        }
+      },
+      "final": {
+        "seeds": [
+          42,
+          1337,
+          2026
+        ],
+        "lda_to_svm": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9132225789939039,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8214285714285714,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.793103448275862,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8285714285714286,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8923076923076922,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    23,
+                    6,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    27,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9132225789939039,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8214285714285714,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.793103448275862,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8285714285714286,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8923076923076922,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    23,
+                    6,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    27,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9132225789939039,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8214285714285714,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.793103448275862,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8285714285714286,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8923076923076922,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    23,
+                    6,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    27,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "fly_a_distance_to_svm": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8533333333333334,
+                "macro_f1": 0.8549959134527036,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8076923076923077,
+                    "recall": 0.7,
+                    "f1": 0.75,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.7105263157894737,
+                    "recall": 0.9,
+                    "f1": 0.7941176470588235,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9642857142857143,
+                    "recall": 0.9,
+                    "f1": 0.9310344827586207,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.8387096774193549,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8524590163934426,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    21,
+                    9,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    27,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    27,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    27,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    1,
+                    0,
+                    26
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.0035530487075448036
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9062958101388316,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8275862068965517,
+                    "recall": 0.8,
+                    "f1": 0.8135593220338982,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8387096774193549,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8524590163934426,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.967741935483871,
+                    "recall": 1.0,
+                    "f1": 0.9836065573770492,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9642857142857143,
+                    "recall": 0.9,
+                    "f1": 0.9310344827586207,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    24,
+                    5,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    26,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    29,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    1,
+                    27
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.0036858024541288614
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9266666666666666,
+                "macro_f1": 0.926098096960471,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8888888888888888,
+                    "recall": 0.8,
+                    "f1": 0.8421052631578948,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8787878787878788,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9206349206349207,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9666666666666667,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9666666666666667,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.983050847457627,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9032258064516129,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9180327868852459,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    24,
+                    4,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    29,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    29,
+                    1
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.0033783232793211937
+            }
+          ]
+        },
+        "fly_a_distance_supcon_to_svm": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9266666666666666,
+                "macro_f1": 0.9267741039177549,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8333333333333334,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8333333333333334,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.983050847457627,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    25,
+                    2,
+                    1,
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    28,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    29,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    29,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    28
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.11989748477935791
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9085144614409588,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.7647058823529411,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8125,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.9285714285714286,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.896551724137931,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9655172413793104,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.8787878787878788,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9206349206349207,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    26,
+                    2,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    26,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    0,
+                    27,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    28,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    29
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.11709977686405182
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9074495560936239,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.7428571428571429,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8846153846153846,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.8214285714285715,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9666666666666667,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9666666666666667,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9655172413793104,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9491525423728815,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    26,
+                    3,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    7,
+                    23,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    29,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    28
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.11614242196083069
+            }
+          ]
+        },
+        "lda_to_fly_b": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8466666666666667,
+                "macro_f1": 0.8430408840834721,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8,
+                    "recall": 0.5333333333333333,
+                    "f1": 0.64,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.6585365853658537,
+                    "recall": 0.9,
+                    "f1": 0.7605633802816902,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9642857142857143,
+                    "recall": 0.9,
+                    "f1": 0.9310344827586207,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.967741935483871,
+                    "recall": 1.0,
+                    "f1": 0.9836065573770492,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9,
+                    "recall": 0.9,
+                    "f1": 0.9,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    16,
+                    13,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    27,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    27,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    1,
+                    27
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8133333333333334,
+                "macro_f1": 0.8091962563322823,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.75,
+                    "recall": 0.5,
+                    "f1": 0.6,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.6341463414634146,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.7323943661971831,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9615384615384616,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8928571428571429,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.90625,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9354838709677419,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.8709677419354839,
+                    "recall": 0.9,
+                    "f1": 0.8852459016393444,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    15,
+                    14,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    26,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    25,
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    29,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    2,
+                    27
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.82,
+                "macro_f1": 0.8177015875212312,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.782608695652174,
+                    "recall": 0.6,
+                    "f1": 0.6792452830188679,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.7428571428571429,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9259259259259259,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8771929824561403,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.7352941176470589,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.78125,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    18,
+                    7,
+                    1,
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    26,
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    25,
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    29,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    1,
+                    0,
+                    25
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "fly_a_distance_to_fly_b": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8466666666666667,
+                "macro_f1": 0.847799097417635,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.9166666666666666,
+                    "recall": 0.7333333333333333,
+                    "f1": 0.8148148148148148,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.6923076923076923,
+                    "recall": 0.9,
+                    "f1": 0.7826086956521738,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.9259259259259259,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8771929824561403,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.8275862068965517,
+                    "recall": 0.8,
+                    "f1": 0.8135593220338982,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    22,
+                    8,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    27,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    29,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    25,
+                    4
+                  ],
+                  [
+                    0,
+                    3,
+                    1,
+                    2,
+                    24
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9058497451399334,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8928571428571429,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8620689655172413,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8928571428571429,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8620689655172413,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.8529411764705882,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.90625,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.967741935483871,
+                    "recall": 1.0,
+                    "f1": 0.9836065573770492,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9310344827586207,
+                    "recall": 0.9,
+                    "f1": 0.9152542372881356,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    25,
+                    3,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    25,
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    29,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    1,
+                    27
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8933333333333333,
+                "macro_f1": 0.894557755506798,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.7647058823529411,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8125,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8571428571428571,
+                    "recall": 0.8,
+                    "f1": 0.8275862068965518,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9655172413793104,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9491525423728815,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9655172413793104,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9032258064516129,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9180327868852459,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    26,
+                    4,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    24,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    28,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    28,
+                    2
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "fly_a_distance_supcon_to_fly_b": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9333333333333333,
+                "macro_f1": 0.9337315039009955,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8666666666666667,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8666666666666667,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.9655172413793104,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9491525423728815,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.8787878787878788,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9206349206349207,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.983050847457627,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9655172413793104,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9491525423728815,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    26,
+                    1,
+                    2,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    28,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    29,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    29,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    2,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.907940126325619,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.78125,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8064516129032259,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8709677419354839,
+                    "recall": 0.9,
+                    "f1": 0.8852459016393444,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9655172413793104,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9491525423728815,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9655172413793104,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    25,
+                    3,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    27,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    28,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    28,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8066666666666666,
+                "macro_f1": 0.8062940381309314,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.6785714285714286,
+                    "recall": 0.6333333333333333,
+                    "f1": 0.6551724137931035,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.6875,
+                    "recall": 0.7333333333333333,
+                    "f1": 0.7096774193548386,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9310344827586207,
+                    "recall": 0.9,
+                    "f1": 0.9152542372881356,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.9032258064516129,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9180327868852459,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.8333333333333334,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8333333333333334,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    19,
+                    9,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    7,
+                    22,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    27,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    28,
+                    2
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    3,
+                    25
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "G2": {
+      "cv_fly_a": {
+        "distance": {
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.9380741432091707,
+              0.9072427588639739,
+              0.8890921086469257
+            ],
+            "mean": 0.9114696702400235,
+            "selected_epochs": [
+              47,
+              96,
+              105,
+              82,
+              130,
+              79,
+              53,
+              118,
+              59,
+              117,
+              103,
+              114,
+              25,
+              51,
+              123
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.9148775406409019,
+              0.9253402404670362,
+              0.9164404537921378
+            ],
+            "mean": 0.9188860783000253,
+            "selected_epochs": [
+              77,
+              74,
+              55,
+              27,
+              59,
+              79,
+              50,
+              50,
+              41,
+              163,
+              50,
+              58,
+              36,
+              56,
+              105
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9254701157412685,
+              0.8807828398877604,
+              0.8963127277505704
+            ],
+            "mean": 0.9008552277931997,
+            "selected_epochs": [
+              55,
+              83,
+              57,
+              23,
+              94,
+              69,
+              37,
+              83,
+              91,
+              90,
+              167,
+              40,
+              17,
+              23,
+              66
+            ]
+          }
+        },
+        "distance_supcon": {
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.929694778920857,
+              0.9425574588519201,
+              0.9600431104701018
+            ],
+            "mean": 0.9440984494142929,
+            "selected_epochs": [
+              13,
+              22,
+              8,
+              9,
+              14,
+              16,
+              43,
+              23,
+              10,
+              7,
+              31,
+              31,
+              14,
+              11,
+              6
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.9323455772850429,
+              0.9512775694813913,
+              0.9614270477975131
+            ],
+            "mean": 0.9483500648546491,
+            "selected_epochs": [
+              20,
+              23,
+              7,
+              17,
+              15,
+              20,
+              22,
+              8,
+              6,
+              3,
+              33,
+              24,
+              4,
+              8,
+              3
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9496052617179377,
+              0.942447656467652,
+              0.9529834455303199
+            ],
+            "mean": 0.94834545457197,
+            "selected_epochs": [
+              93,
+              13,
+              8,
+              12,
+              7,
+              76,
+              10,
+              25,
+              6,
+              2,
+              19,
+              36,
+              10,
+              5,
+              4
+            ]
+          }
+        }
+      },
+      "cv_fly_b": {
+        "lda": {
+          "svm_oof_macro_f1_by_seed": [
+            0.8532250037952492,
+            0.8532250037952492,
+            0.8532250037952492
+          ],
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.8407762016196549,
+              0.8515797078376478,
+              0.8351397181452433
+            ],
+            "mean": 0.842498542534182,
+            "selected_epochs": [
+              37,
+              18,
+              26,
+              13,
+              56,
+              153,
+              17,
+              48,
+              61,
+              32,
+              80,
+              93,
+              26,
+              25,
+              28
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.8455922048943234,
+              0.8500285320354589,
+              0.8450843534371797
+            ],
+            "mean": 0.8469016967889873,
+            "selected_epochs": [
+              64,
+              28,
+              11,
+              31,
+              30,
+              97,
+              7,
+              17,
+              21,
+              12,
+              34,
+              34,
+              9,
+              47,
+              11
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.8486573394756179,
+              0.8544906290582939,
+              0.8461161734866331
+            ],
+            "mean": 0.8497547140068483,
+            "selected_epochs": [
+              72,
+              4,
+              5,
+              11,
+              4,
+              56,
+              3,
+              46,
+              6,
+              4,
+              26,
+              6,
+              10,
+              43,
+              4
+            ]
+          }
+        },
+        "fly_a_distance": {
+          "svm_oof_macro_f1_by_seed": [
+            0.9148775406409019,
+            0.9253402404670362,
+            0.9164404537921378
+          ],
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.9151609749180197,
+              0.9081567144774534,
+              0.9121533110735225
+            ],
+            "mean": 0.9118236668229985,
+            "selected_epochs": [
+              53,
+              128,
+              114,
+              129,
+              77,
+              99,
+              120,
+              86,
+              99,
+              53,
+              61,
+              135,
+              51,
+              91,
+              74
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.926831575777466,
+              0.9154350966356823,
+              0.9196963658851807
+            ],
+            "mean": 0.9206543460994431,
+            "selected_epochs": [
+              62,
+              40,
+              48,
+              60,
+              30,
+              30,
+              46,
+              37,
+              59,
+              51,
+              18,
+              28,
+              89,
+              28,
+              49
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9270610266302344,
+              0.9300388500555405,
+              0.9177368414537751
+            ],
+            "mean": 0.9249455727131833,
+            "selected_epochs": [
+              6,
+              15,
+              20,
+              31,
+              27,
+              46,
+              18,
+              20,
+              38,
+              21,
+              19,
+              25,
+              18,
+              17,
+              12
+            ]
+          }
+        },
+        "fly_a_distance_supcon": {
+          "svm_oof_macro_f1_by_seed": [
+            0.9323455772850429,
+            0.9512775694813913,
+            0.9614270477975131
+          ],
+          "0.001": {
+            "oof_macro_f1_by_seed": [
+              0.942598378761304,
+              0.9528067825224541,
+              0.9557137353454817
+            ],
+            "mean": 0.9503729655430799,
+            "selected_epochs": [
+              200,
+              12,
+              60,
+              43,
+              138,
+              37,
+              13,
+              15,
+              25,
+              184,
+              86,
+              71,
+              42,
+              135,
+              50
+            ]
+          },
+          "0.003": {
+            "oof_macro_f1_by_seed": [
+              0.9439555812596172,
+              0.9527154945168747,
+              0.9572119639373368
+            ],
+            "mean": 0.9512943465712761,
+            "selected_epochs": [
+              128,
+              5,
+              19,
+              11,
+              56,
+              18,
+              10,
+              8,
+              52,
+              62,
+              30,
+              21,
+              41,
+              101,
+              12
+            ]
+          },
+          "0.01": {
+            "oof_macro_f1_by_seed": [
+              0.9412340068494492,
+              0.9513487510805726,
+              0.9599404638772675
+            ],
+            "mean": 0.9508410739357632,
+            "selected_epochs": [
+              86,
+              2,
+              7,
+              97,
+              26,
+              5,
+              4,
+              17,
+              11,
+              25,
+              15,
+              59,
+              5,
+              8,
+              5
+            ]
+          }
+        }
+      },
+      "chosen_learning_rate": {
+        "fly_a": {
+          "distance": 0.003,
+          "distance_supcon": 0.003
+        },
+        "fly_b": {
+          "lda": 0.01,
+          "fly_a_distance": 0.01,
+          "fly_a_distance_supcon": 0.003
+        }
+      },
+      "final_epochs": {
+        "fly_a": {
+          "distance": 56,
+          "distance_supcon": 15
+        },
+        "fly_b": {
+          "lda": 6,
+          "fly_a_distance": 20,
+          "fly_a_distance_supcon": 21
+        }
+      },
+      "final": {
+        "seeds": [
+          42,
+          1337,
+          2026
+        ],
+        "lda_to_svm": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9132225789939039,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8214285714285714,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.793103448275862,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8285714285714286,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8923076923076922,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    23,
+                    6,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    27,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9132225789939039,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8214285714285714,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.793103448275862,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8285714285714286,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8923076923076922,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    23,
+                    6,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    27,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9132225789939039,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8214285714285714,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.793103448275862,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8285714285714286,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8923076923076922,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    23,
+                    6,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    27,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    28
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "fly_a_distance_to_svm": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9134611233876356,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.92,
+                    "recall": 0.7666666666666667,
+                    "f1": 0.8363636363636363,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.7777777777777778,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.8484848484848485,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.967741935483871,
+                    "recall": 1.0,
+                    "f1": 0.9836065573770492,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9655172413793104,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    23,
+                    7,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    28,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    30,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    28,
+                    2
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    28
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.003611562540754676
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8933333333333333,
+                "macro_f1": 0.8928182976069085,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8148148148148148,
+                    "recall": 0.7333333333333333,
+                    "f1": 0.7719298245614035,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.7777777777777778,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.8484848484848485,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9615384615384616,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8928571428571429,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    22,
+                    7,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    28,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    29,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    1,
+                    0,
+                    25
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.003991091623902321
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9064666536788103,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8275862068965517,
+                    "recall": 0.8,
+                    "f1": 0.8135593220338982,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8484848484848485,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.888888888888889,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9285714285714286,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.896551724137931,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    24,
+                    5,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    28,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    28,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    1,
+                    0,
+                    26
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.0036750449799001217
+            }
+          ]
+        },
+        "fly_a_distance_supcon_to_svm": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9133333333333333,
+                "macro_f1": 0.9143315519895221,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.7878787878787878,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8253968253968254,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.896551724137931,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8813559322033899,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.983050847457627,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9642857142857143,
+                    "recall": 0.9,
+                    "f1": 0.9310344827586207,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    26,
+                    3,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    26,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    29,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    29,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    2,
+                    0,
+                    27
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.10150618851184845
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8933333333333333,
+                "macro_f1": 0.8920908829450676,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8148148148148148,
+                    "recall": 0.7333333333333333,
+                    "f1": 0.7719298245614035,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8709677419354839,
+                    "recall": 0.9,
+                    "f1": 0.8852459016393444,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.8709677419354839,
+                    "recall": 0.9,
+                    "f1": 0.8852459016393444,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9032258064516129,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9180327868852459,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    22,
+                    3,
+                    2,
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    27,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    27,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    2,
+                    0,
+                    28
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.09220986813306808
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9079417122040073,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.7575757575757576,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.7936507936507938,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8666666666666667,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8666666666666667,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.9285714285714286,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    25,
+                    3,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    26,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    26,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    29
+                  ]
+                ]
+              },
+              "validation_distance_stress": 0.12665694952011108
+            }
+          ]
+        },
+        "lda_to_fly_b": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.88,
+                "macro_f1": 0.88225677830941,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.7058823529411765,
+                    "recall": 0.8,
+                    "f1": 0.7500000000000001,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8235294117647058,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.8749999999999999,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.9090909090909091,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9259259259259259,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8771929824561403,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    24,
+                    5,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    28,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    1,
+                    25,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0,
+                    0,
+                    25
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9062328722644327,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8571428571428571,
+                    "recall": 0.8,
+                    "f1": 0.8275862068965518,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8484848484848485,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.888888888888889,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.896551724137931,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8813559322033899,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    24,
+                    5,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    28,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    28,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    2,
+                    0,
+                    26
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8666666666666667,
+                "macro_f1": 0.8695214707639212,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.6857142857142857,
+                    "recall": 0.8,
+                    "f1": 0.7384615384615385,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8064516129032258,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.819672131147541,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9629629629629629,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.912280701754386,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9259259259259259,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8771929824561403,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    24,
+                    5,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    25,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    1,
+                    26,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    1,
+                    0,
+                    25
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "fly_a_distance_to_fly_b": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9466666666666667,
+                "macro_f1": 0.9467180614696687,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.9310344827586207,
+                    "recall": 0.9,
+                    "f1": 0.9152542372881356,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8787878787878788,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9206349206349207,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.9666666666666667,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9666666666666667,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9642857142857143,
+                    "recall": 0.9,
+                    "f1": 0.9310344827586207,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    27,
+                    3,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    29,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    30,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    29,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    1,
+                    27
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8666666666666667,
+                "macro_f1": 0.8647063522290059,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.6333333333333333,
+                    "f1": 0.7755102040816326,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8055555555555556,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8787878787878789,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9285714285714286,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.896551724137931,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.9655172413793104,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9491525423728815,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.7368421052631579,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.8235294117647058,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    19,
+                    7,
+                    1,
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    29,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    26,
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    28,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    1,
+                    28
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8866666666666667,
+                "macro_f1": 0.8841930579153339,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8333333333333334,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.7407407407407408,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.7631578947368421,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.8529411764705883,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.967741935483871,
+                    "recall": 1.0,
+                    "f1": 0.9836065573770492,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9615384615384616,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8928571428571429,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    20,
+                    9,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    29,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    29,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    0,
+                    1,
+                    25
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "fly_a_distance_supcon_to_fly_b": {
+          "by_seed": [
+            {
+              "seed": 42,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9066050671193862,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8333333333333334,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8333333333333334,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.896551724137931,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8813559322033899,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.8787878787878788,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9206349206349207,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 0.9666666666666667,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9666666666666667,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9642857142857143,
+                    "recall": 0.9,
+                    "f1": 0.9310344827586207,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    25,
+                    3,
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    26,
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    29,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    29,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    2,
+                    0,
+                    27
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 1337,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.9066666666666666,
+                "macro_f1": 0.9058213804285031,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.8461538461538461,
+                    "recall": 0.7333333333333333,
+                    "f1": 0.7857142857142856,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.8,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.8615384615384616,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 0.9642857142857143,
+                    "recall": 0.9,
+                    "f1": 0.9310344827586207,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.9354838709677419,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9508196721311476,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    22,
+                    6,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    28,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    27,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0,
+                    29
+                  ]
+                ]
+              }
+            },
+            {
+              "seed": 2026,
+              "validation": {
+                "labels": [
+                  "sidewalk_maintenance",
+                  "road_surface_defect",
+                  "park_general_maintenance",
+                  "waste_truck_service",
+                  "street_cleaning"
+                ],
+                "accuracy": 0.8733333333333333,
+                "macro_f1": 0.8737790255396918,
+                "per_class": {
+                  "sidewalk_maintenance": {
+                    "precision": 0.75,
+                    "recall": 0.7,
+                    "f1": 0.7241379310344827,
+                    "support": 30
+                  },
+                  "road_surface_defect": {
+                    "precision": 0.7647058823529411,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.8125,
+                    "support": 30
+                  },
+                  "park_general_maintenance": {
+                    "precision": 1.0,
+                    "recall": 0.8666666666666667,
+                    "f1": 0.9285714285714286,
+                    "support": 30
+                  },
+                  "waste_truck_service": {
+                    "precision": 1.0,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.983050847457627,
+                    "support": 30
+                  },
+                  "street_cleaning": {
+                    "precision": 0.8787878787878788,
+                    "recall": 0.9666666666666667,
+                    "f1": 0.9206349206349207,
+                    "support": 30
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    21,
+                    7,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    26,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    26,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    29,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    29
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "summary": {
+    "G1": {
+      "fly_a_distance_to_svm": {
+        "macro_f1": {
+          "mean": 0.8957966068506688,
+          "sample_std": 0.036695436734799636
+        },
+        "accuracy": {
+          "mean": 0.8955555555555555,
+          "sample_std": 0.0379082713538488
+        }
+      },
+      "fly_a_distance_supcon_to_svm": {
+        "macro_f1": {
+          "mean": 0.9142460404841125,
+          "sample_std": 0.010862678578404197
+        },
+        "accuracy": {
+          "mean": 0.9133333333333332,
+          "sample_std": 0.011547005383792526
+        }
+      },
+      "lda_to_svm": {
+        "macro_f1": {
+          "mean": 0.913222578993904,
+          "sample_std": 0.0
+        },
+        "accuracy": {
+          "mean": 0.9133333333333334,
+          "sample_std": 0.0
+        }
+      },
+      "lda_to_fly_b": {
+        "macro_f1": {
+          "mean": 0.8233129093123286,
+          "sample_std": 0.017606246223615764
+        },
+        "accuracy": {
+          "mean": 0.8266666666666667,
+          "sample_std": 0.017638342073763948
+        }
+      },
+      "fly_a_distance_to_fly_b": {
+        "macro_f1": {
+          "mean": 0.8827355326881222,
+          "sample_std": 0.03077812761565283
+        },
+        "accuracy": {
+          "mean": 0.8822222222222221,
+          "sample_std": 0.03150543750835069
+        }
+      },
+      "fly_a_distance_supcon_to_fly_b": {
+        "macro_f1": {
+          "mean": 0.8826552227858486,
+          "sample_std": 0.0673763436284256
+        },
+        "accuracy": {
+          "mean": 0.8822222222222221,
+          "sample_std": 0.06677768533918543
+        }
+      }
+    },
+    "G2": {
+      "fly_a_distance_to_svm": {
+        "macro_f1": {
+          "mean": 0.9042486915577848,
+          "sample_std": 0.010498622815926461
+        },
+        "accuracy": {
+          "mean": 0.9044444444444445,
+          "sample_std": 0.010183501544346316
+        }
+      },
+      "fly_a_distance_supcon_to_svm": {
+        "macro_f1": {
+          "mean": 0.904788049046199,
+          "sample_std": 0.011450809288907394
+        },
+        "accuracy": {
+          "mean": 0.9044444444444445,
+          "sample_std": 0.010183501544346316
+        }
+      },
+      "lda_to_svm": {
+        "macro_f1": {
+          "mean": 0.913222578993904,
+          "sample_std": 0.0
+        },
+        "accuracy": {
+          "mean": 0.9133333333333334,
+          "sample_std": 0.0
+        }
+      },
+      "lda_to_fly_b": {
+        "macro_f1": {
+          "mean": 0.886003707112588,
+          "sample_std": 0.018640315357445113
+        },
+        "accuracy": {
+          "mean": 0.8844444444444445,
+          "sample_std": 0.020367003088692583
+        }
+      },
+      "fly_a_distance_to_fly_b": {
+        "macro_f1": {
+          "mean": 0.8985391572046696,
+          "sample_std": 0.04284668058039458
+        },
+        "accuracy": {
+          "mean": 0.9,
+          "sample_std": 0.04163331998932263
+        }
+      },
+      "fly_a_distance_supcon_to_fly_b": {
+        "macro_f1": {
+          "mean": 0.8954018243625269,
+          "sample_std": 0.018729992336009395
+        },
+        "accuracy": {
+          "mean": 0.8955555555555555,
+          "sample_std": 0.01924500897298752
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "加入抑制（G2 − G1）": {
+      "fly_a_distance_to_svm": {
+        "per_seed": [
+          0.05846520993493198,
+          -0.013477512531923197,
+          -0.019631443281660665
+        ],
+        "mean": 0.00845208470711604,
+        "consistent": false,
+        "verdict": "unclear"
+      },
+      "fly_a_distance_supcon_to_svm": {
+        "per_seed": [
+          -0.012442551928232848,
+          -0.016423578495891267,
+          0.000492156110383446
+        ],
+        "mean": -0.009457991437913557,
+        "consistent": false,
+        "verdict": "unclear"
+      },
+      "lda_to_fly_b": {
+        "per_seed": [
+          0.03921589422593785,
+          0.0970366159321504,
+          0.051819883242689935
+        ],
+        "mean": 0.06269079780025939,
+        "consistent": true,
+        "verdict": "consistent"
+      },
+      "fly_a_distance_to_fly_b": {
+        "per_seed": [
+          0.09891896405203371,
+          -0.0411433929109275,
+          -0.010364697591464078
+        ],
+        "mean": 0.015803624516547377,
+        "consistent": false,
+        "verdict": "unclear"
+      },
+      "fly_a_distance_supcon_to_fly_b": {
+        "per_seed": [
+          -0.02712643678160931,
+          -0.0021187458971159145,
+          0.06748498740876041
+        ],
+        "mean": 0.012746601576678396,
+        "consistent": false,
+        "verdict": "unclear"
+      }
+    },
+    "Fly A 目標（SupCon − distance），G1": {
+      "svm": {
+        "per_seed": [
+          0.0717781904650513,
+          0.0022186513021271725,
+          -0.018648540866847085
+        ],
+        "mean": 0.018449433633443795,
+        "consistent": false,
+        "verdict": "unclear"
+      },
+      "fly_b": {
+        "per_seed": [
+          0.08593240648336042,
+          0.002090381185685608,
+          -0.08826371737586658
+        ],
+        "mean": -8.03099022735158e-05,
+        "consistent": false,
+        "verdict": "unclear"
+      }
+    },
+    "Fly A 目標（SupCon − distance），G2": {
+      "svm": {
+        "per_seed": [
+          0.0008704286018864638,
+          -0.0007274146618408972,
+          0.001475058525197026
+        ],
+        "mean": 0.0005393574884141975,
+        "consistent": false,
+        "verdict": "unclear"
+      },
+      "fly_b": {
+        "per_seed": [
+          -0.040112994350282594,
+          0.041115028199497194,
+          -0.01041403237564209
+        ],
+        "mean": -0.0031373328421424964,
+        "consistent": false,
+        "verdict": "unclear"
+      }
+    }
+  },
+  "checkpoints": {
+    "G1/fly_a_distance/seed-42.pt": {
+      "file_sha256": "03b2aa744dec725901a7a5da61e5aad72dc24163c4b66ef93a50b2c4fdf69cef",
+      "state_sha256": "aa1b762f200084f592b80f5bed94f6fb94133a2819a50a51bf51b2c42e29d103"
+    },
+    "G1/fly_a_distance/seed-1337.pt": {
+      "file_sha256": "d55ff9fe97d6e0873b1510060b3e08d890c08d59e1ac73d1d298b51d8d4989f1",
+      "state_sha256": "1f04544a5a18fd04bebee45b030b1593373b3353b38280f415ed7c4c4f954726"
+    },
+    "G1/fly_a_distance/seed-2026.pt": {
+      "file_sha256": "f9b38ba186f3be33050f9b65c899ce9ee1423213203e959c470dd8e78dba2c3d",
+      "state_sha256": "3eb17d45e8b39c43f3deb76899053977fda18d4f7820876ce1514aa1664e7a67"
+    },
+    "G1/fly_a_distance_supcon/seed-42.pt": {
+      "file_sha256": "536111424978a4303d8e74937c70baef86f3352b95d0809b3f80c17889f6601f",
+      "state_sha256": "910ecd1287594ce0112b5a5fa9c8462f31057a3f9c3ad32b04f1b2fead747308"
+    },
+    "G1/fly_a_distance_supcon/seed-1337.pt": {
+      "file_sha256": "39ee46f9739819b976067f19ca4887adb7a91a5fa1be1c79a48b65f6d08cf566",
+      "state_sha256": "1162e5329808eb9c6a78d83521b6f17c836885d4d75ed67f1d4bf9722a908679"
+    },
+    "G1/fly_a_distance_supcon/seed-2026.pt": {
+      "file_sha256": "8a7d5aed90a16d976bdd24ee882454cddb1ffe717a79a9bb45efaf25b6ff5459",
+      "state_sha256": "53b121bee3ca3511fa94a14f73cd9187765323ff7869fb856390a97497e28eba"
+    },
+    "G1/fly_b_on_lda/seed-42.pt": {
+      "file_sha256": "2e9e13ed45e8c7ef65e6dd8509ebace27b4ce2611380f2f33418895bd199e586",
+      "state_sha256": "bc11024a6f0cf5eb648d531e18019212eb503d17fa65fde2fb256fb5e5d20344"
+    },
+    "G1/fly_b_on_lda/seed-1337.pt": {
+      "file_sha256": "8f0b4d73d80ee0f930e208061e7530d77f91d00f8458f1b952ccb1d4698856e8",
+      "state_sha256": "4c290617caf8afc7eecfb38ccaadb6022c5c010adcb703bf6dfc77bbdcbf79ef"
+    },
+    "G1/fly_b_on_lda/seed-2026.pt": {
+      "file_sha256": "ad713a600aa6abe3d12c04447b5c149ba209d138f92e20e000b498e854769856",
+      "state_sha256": "572edf2844887ee14c41f1850902d1aef44a67a9e229c4b6fbbc0e334919ded2"
+    },
+    "G1/fly_b_on_fly_a_distance/seed-42.pt": {
+      "file_sha256": "462e865be152b1e4aba3de5cf5c606e9c7ba836a14cad8ef4f64cea514baaa79",
+      "state_sha256": "b1286c3b918c085e1b03b89262ecdf927454d1be32a83b59e35283e4bc7d799c"
+    },
+    "G1/fly_b_on_fly_a_distance/seed-1337.pt": {
+      "file_sha256": "5620e7c33e5f09bb4a68c544fbdf23cc499abfc81ae4618184e2cb2a93cfe555",
+      "state_sha256": "3e160a500aba363c37bb07e441bc95e8caa90c6ab6f92c1a2abc2cb772ad8a22"
+    },
+    "G1/fly_b_on_fly_a_distance/seed-2026.pt": {
+      "file_sha256": "8f67e4babecd309d323793fd4bd027a4ae7580c244a449711b26c1d3d37285e6",
+      "state_sha256": "8217853334ff91ae867e5a458432355cc0573f9ac012785f5be273ff2ce94804"
+    },
+    "G1/fly_b_on_fly_a_distance_supcon/seed-42.pt": {
+      "file_sha256": "283b8f1d3701c0e0f590ca174398f69c678869732188389ff1a2ba93a515c17a",
+      "state_sha256": "46272231b1a12479756bf7d73071c971379a143c49287bc75cd49d574fb35b39"
+    },
+    "G1/fly_b_on_fly_a_distance_supcon/seed-1337.pt": {
+      "file_sha256": "89115d75cbeefff1b5c71f8ab750d9a108523367aef4514c8cc0289750f8b687",
+      "state_sha256": "660aaf30d2b0f90d911ff86f8aa0985fd67b5b893a8ad321532fd9e8eb1df2b1"
+    },
+    "G1/fly_b_on_fly_a_distance_supcon/seed-2026.pt": {
+      "file_sha256": "5be6969dbff4be103970083d46006f2178233c38c7119f4bcb67a1ca7874d125",
+      "state_sha256": "3da90c690a4932586d3543f6566bf148ade228dd35847d7a9742dafe2407dcf3"
+    },
+    "G2/fly_a_distance/seed-42.pt": {
+      "file_sha256": "0d0fc91b9e554e00d0ddfd684fc1fa2b9f22e8405197b774d6f03fc345347a29",
+      "state_sha256": "7cfbc37e06787c9f780328916fca34a39ad4e525264763c0952fbf1f74323150"
+    },
+    "G2/fly_a_distance/seed-1337.pt": {
+      "file_sha256": "e5156f4613c46f8bfc5b5ff06f27b79d06c8a86c8047665ea66ff2c46a4018c4",
+      "state_sha256": "0f6b52df23844b5aa770bca296e2c091b76e21f5de0a39e5fdf97bc3b0f50445"
+    },
+    "G2/fly_a_distance/seed-2026.pt": {
+      "file_sha256": "c1bc916eb56e8a25bfc51c9105b0e4f75722ec875231b2cf16de20c0a25302c0",
+      "state_sha256": "674dbc1c473e4877994f3c677e82a437171e03b199385855346950f6736865b1"
+    },
+    "G2/fly_a_distance_supcon/seed-42.pt": {
+      "file_sha256": "e96a6a50ce97f66c3e55de663a28c334c52e54a76296c6a9e1bd1e027a6d0fd1",
+      "state_sha256": "482cdd03010541c3265f28ec8ba2251458f945850017eed5da948e7f5cbee369"
+    },
+    "G2/fly_a_distance_supcon/seed-1337.pt": {
+      "file_sha256": "50c2366c584db77c8fc395a9dcccb8031440bd5a6eaf263c5132588d2670a927",
+      "state_sha256": "9bc435d5d2d0a4a908075cc119f0511a8fb245c8a801971408d121045c1568ac"
+    },
+    "G2/fly_a_distance_supcon/seed-2026.pt": {
+      "file_sha256": "504d9e2b9365714f96845cd50450977e5b0ec89627340a3ef9af2f4a5ef08900",
+      "state_sha256": "091718e61c1ed82f892e19fc6361e1ada975cd1a10bc2790f5ce661fdc97a9ed"
+    },
+    "G2/fly_b_on_lda/seed-42.pt": {
+      "file_sha256": "9101aac02446e44482540ef15986e44c311a58829f8a9b42d8fcf8a0896046ef",
+      "state_sha256": "fe547305d270aed2c1490ab3bab845f9e9a717f9a11d134d72698cf9897df670"
+    },
+    "G2/fly_b_on_lda/seed-1337.pt": {
+      "file_sha256": "ba98adc743e7e9920f84034141047ecc421cf3d4d64085af7341d2f6bb77b92b",
+      "state_sha256": "5712d37ca9bec070e2c6252d7766a7ca9dd5fa6e0f4c41b3ea590e1f27cf4352"
+    },
+    "G2/fly_b_on_lda/seed-2026.pt": {
+      "file_sha256": "0ec144b211e2e127032dcb82a0ad08aa317eb2e9cc7be4621196bee1674391a5",
+      "state_sha256": "60dbe20f65262dd11a35209092b31a38743253e4b4f2600cdbd21d4ad2f39341"
+    },
+    "G2/fly_b_on_fly_a_distance/seed-42.pt": {
+      "file_sha256": "c94e948a628eb1e2b22e22d3ad83074e165f2437b3e76f3dba0c66a248eb0374",
+      "state_sha256": "a42265702d44cfd344f8cb8190af893eeb99e27da8a1c1affc5290dc61b53134"
+    },
+    "G2/fly_b_on_fly_a_distance/seed-1337.pt": {
+      "file_sha256": "0adfdc0167e066d388198b9a54b19a7ce7d991483a7849dd92546ccbe5a53d3e",
+      "state_sha256": "1133bdcdd676d040b1e804429a9a6a5a33c4582bb1c3e16ba9f2767f94925ae6"
+    },
+    "G2/fly_b_on_fly_a_distance/seed-2026.pt": {
+      "file_sha256": "23e30c8f09395ac7ee4919c017104a72b4149e589ab38fd5a15e52ec7b7ab1a5",
+      "state_sha256": "9a15f4a79b7c35340369056a839a1f6f8d010f7f17a5195d40529f2354b3b30b"
+    },
+    "G2/fly_b_on_fly_a_distance_supcon/seed-42.pt": {
+      "file_sha256": "783cfa782ffab7fc5e98348508a88926cff1da698173a4cf50f07e10e59ba078",
+      "state_sha256": "879b826c358cb8e2c6c7a06bae79f460cedce41e3664af2ce18938663a127f61"
+    },
+    "G2/fly_b_on_fly_a_distance_supcon/seed-1337.pt": {
+      "file_sha256": "6488bcc9fcf711c4a3fbb4e6cd587ee6302493ebbd266720a7c5ec5acb3f916d",
+      "state_sha256": "dd65aa843220621b8a4cec2f188754e6a96c74eed1e14abdce0d8e4f54b91452"
+    },
+    "G2/fly_b_on_fly_a_distance_supcon/seed-2026.pt": {
+      "file_sha256": "4ddd919906b3e0c282c219ffb0fb70299109ed292b2f94e671bf480e600aeb8b",
+      "state_sha256": "1fa640266b0a344ed64e68499c19975371f465a7f8bbd033fd352c6370fd5fec"
+    }
+  },
+  "elapsed_seconds": 4338.55764720001
+}

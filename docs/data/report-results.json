@@ -1,0 +1,755 @@
+{
+ "description": "報告(海報 / 簡報)採用的原始實驗結果,只含資料 v2.0.0 的 G1 / G2。test 為 2026-11-14 唯一一次評估。",
+ "subgraph": {
+  "seed": 810979,
+  "bfs_layers": [
+   {
+    "depth": 1,
+    "frontier": 1,
+    "candidates": 820,
+    "admitted_excitatory": 122,
+    "admitted_inhibitory": 120,
+    "skipped_unsigned": 578,
+    "skipped_quota_full": 0
+   },
+   {
+    "depth": 2,
+    "frontier": 242,
+    "candidates": 421657,
+    "admitted_excitatory": 177,
+    "admitted_inhibitory": 80,
+    "skipped_unsigned": 6325,
+    "skipped_quota_full": 38
+   }
+  ],
+  "node_count": 500,
+  "edge_count": 6691,
+  "node_set_sha256": "0bad730e006744d59d0c8ba86db34d42a5d51bb0212bacb1db2dff05987ab90e",
+  "edge_set_sha256": "c1a2124db761b2796a6b7a4245d8c9e2ea7f3b0d64629aed1cdfe80407d3cf6e",
+  "input_node_ids": [
+   12755,
+   13826,
+   14067,
+   23978,
+   199796,
+   516431,
+   521815,
+   522302,
+   522967,
+   529262,
+   800560,
+   801933,
+   802053,
+   802296,
+   804536,
+   804591,
+   805047,
+   805263,
+   805521,
+   807139,
+   808109,
+   808471,
+   808645,
+   809047,
+   809741,
+   809894,
+   811624,
+   813241,
+   813630,
+   817364,
+   902311,
+   908236
+  ],
+  "output_node_ids": [
+   10727,
+   11438,
+   13436,
+   15502,
+   15653,
+   17019,
+   17348,
+   25474,
+   37098,
+   41114,
+   204984,
+   221125,
+   250927,
+   514395,
+   524141,
+   800956,
+   800998,
+   801195,
+   802421,
+   803735,
+   803749,
+   803769,
+   804274,
+   806349,
+   810094,
+   811299,
+   812084,
+   812786,
+   815436,
+   815965,
+   817316,
+   909328
+  ],
+  "eligible_output_candidates": 404,
+  "graphs": {
+   "G1": {
+    "excitatory_nodes": 500,
+    "inhibitory_nodes": 0,
+    "excitatory_edges": 6691,
+    "inhibitory_edges": 0,
+    "node_signs_sha256": "39c2643464987ea6822787b18765024723cde98d73a6bb2841363d22dc7982ba"
+   },
+   "G2": {
+    "excitatory_nodes": 300,
+    "inhibitory_nodes": 200,
+    "excitatory_edges": 3740,
+    "inhibitory_edges": 2951,
+    "node_signs_sha256": "fcbc12b30478bf5062307d1ddeab7ddafdd8bcd27f91c81e51462b69a130b3b2"
+   }
+  }
+ },
+ "embeddings": {
+  "records": 850,
+  "embeddings_digest": "d39edc3813280c9b0abb62054f1a4375fd6bbedd4728cb8545f90ffecac9f3bc"
+ },
+ "baselines_validation": {
+  "e5_logistic_regression": 0.9529274405628948,
+  "e5_mlp": 0.9461174005681983,
+  "e5_lda_logistic": 0.9067672413793104
+ },
+ "tuning": {
+  "T2": {
+   "G1": {
+    "chosen_learning_rate": {
+     "fly_a": {
+      "distance": 0.001,
+      "distance_supcon": 0.003
+     },
+     "fly_b": {
+      "lda": 0.01,
+      "fly_a_distance": 0.01,
+      "fly_a_distance_supcon": 0.003
+     }
+    },
+    "final_epochs": {
+     "fly_a": {
+      "distance": 84,
+      "distance_supcon": 8
+     },
+     "fly_b": {
+      "lda": 6,
+      "fly_a_distance": 21,
+      "fly_a_distance_supcon": 31
+     }
+    },
+    "validation_macro_f1": {
+     "lda_to_svm": [
+      0.9132225789939039,
+      0.9132225789939039,
+      0.9132225789939039
+     ],
+     "fly_a_distance_to_svm": [
+      0.9066499953690841,
+      0.9000486745844511,
+      0.8788414974855654
+     ],
+     "fly_a_distance_supcon_to_svm": [
+      0.9402074650365841,
+      0.9530964096956442,
+      0.9208757811446298
+     ],
+     "lda_to_fly_b": [
+      0.8994716905901117,
+      0.8728210182202778,
+      0.8657310790659147
+     ],
+     "fly_a_distance_to_fly_b": [
+      0.8933053245470155,
+      0.9059863393521337,
+      0.8571102971102971
+     ],
+     "fly_a_distance_supcon_to_fly_b": [
+      0.9057174638487208,
+      0.9468796888024451,
+      0.8895734177004784
+     ]
+    },
+    "weights": {
+     "G1/fly_a_distance/seed-1337.pt": "6d8d714d918e57e4a1f1eb3326548864de30219e853a58325c3648fd67167ab0",
+     "G1/fly_a_distance/seed-2026.pt": "c16d55f4be3dbc0ce620a6a2e847036bae3eb6e6e7157d21c9dcb806b1fcab9d",
+     "G1/fly_a_distance/seed-42.pt": "383c053354ab0d87ea67646e56b46ddfbd0b82abc47493bf4e081a9c97a875d9",
+     "G1/fly_a_distance_supcon/seed-1337.pt": "a678b925078cf6120e0290734141f81932f1b41ff2038436bd3726f3aeb304ea",
+     "G1/fly_a_distance_supcon/seed-2026.pt": "8a3572a4689d50497877eba8ed649705b2b5c07b92cb86d464b275e10d69f664",
+     "G1/fly_a_distance_supcon/seed-42.pt": "e8fc9ccfc1c6c555e33e9c9ba571556d78d48682c9bd48db8a2b22f89981da94",
+     "G1/fly_b_on_fly_a_distance/seed-1337.pt": "deeab127701adffc8baf3c4135bdde252237797073849dfb2aec2fc667c52197",
+     "G1/fly_b_on_fly_a_distance/seed-2026.pt": "9268d3f93d9fc99e31374345ddb38501b2232d2c41d7fc0174586795fc8c980d",
+     "G1/fly_b_on_fly_a_distance/seed-42.pt": "a1680a8a8cbf7262ff27a030b7e87ab16b34b030eedc73130de5fe610e2ac741",
+     "G1/fly_b_on_fly_a_distance_supcon/seed-1337.pt": "c9ab3032e48927d307f21077c358bad5664120d248fee82122e2bcf658e7ec97",
+     "G1/fly_b_on_fly_a_distance_supcon/seed-2026.pt": "8542b83ec77fd2c2c4cf9e6d235525aec9178310e897cafb25dbe7e365544ce4",
+     "G1/fly_b_on_fly_a_distance_supcon/seed-42.pt": "fa00bf5428bfb148dfef0515eed5da380e72670d1feb2371c127089e272a6c1e",
+     "G1/fly_b_on_lda/seed-1337.pt": "1829ba28d156afa124bd12558a928f6a65778fa32c63bce07f679b0c4a75ba4f",
+     "G1/fly_b_on_lda/seed-2026.pt": "30497fe69eb7e1ada9ef9538c21368b249080cda6167c506bda23da00664e65f",
+     "G1/fly_b_on_lda/seed-42.pt": "b993cacb60578da7b84a7a65a6664a99476ce47cfb2d27a50b640c8bcc33e4bf"
+    }
+   },
+   "G2": {
+    "chosen_learning_rate": {
+     "fly_a": {
+      "distance": 0.01,
+      "distance_supcon": 0.01
+     },
+     "fly_b": {
+      "lda": 0.01,
+      "fly_a_distance": 0.01,
+      "fly_a_distance_supcon": 0.003
+     }
+    },
+    "final_epochs": {
+     "fly_a": {
+      "distance": 58,
+      "distance_supcon": 7
+     },
+     "fly_b": {
+      "lda": 7,
+      "fly_a_distance": 23,
+      "fly_a_distance_supcon": 31
+     }
+    },
+    "validation_macro_f1": {
+     "lda_to_svm": [
+      0.9132225789939039,
+      0.9132225789939039,
+      0.9132225789939039
+     ],
+     "fly_a_distance_to_svm": [
+      0.9331921702388595,
+      0.9070539015460273,
+      0.9266129273025825
+     ],
+     "fly_a_distance_supcon_to_svm": [
+      0.933550060201908,
+      0.9275235184376612,
+      0.9460326384443393
+     ],
+     "lda_to_fly_b": [
+      0.8502804658028538,
+      0.9060401464873602,
+      0.8705174983298217
+     ],
+     "fly_a_distance_to_fly_b": [
+      0.9200781579112478,
+      0.9008054603763196,
+      0.8810510877156442
+     ],
+     "fly_a_distance_supcon_to_fly_b": [
+      0.9134200113058226,
+      0.9022320052828527,
+      0.9404082376526336
+     ]
+    },
+    "weights": {
+     "G2/fly_a_distance/seed-1337.pt": "2935fa2ec0af4fec445a01d80812144b018f87a9246ceb276ed2a0f7e4c134a6",
+     "G2/fly_a_distance/seed-2026.pt": "f79ad9291790580401ac0619d28e490bc95b0ac82ae226898ac94777a538978c",
+     "G2/fly_a_distance/seed-42.pt": "31fa52763162211dbcffb0c06f10643ef995f56808a23544cbdd6dbf4bb4952a",
+     "G2/fly_a_distance_supcon/seed-1337.pt": "7dd2f44226c2076955cddcd63608241a39d1bb713797efa259b47390cd85994e",
+     "G2/fly_a_distance_supcon/seed-2026.pt": "b1856a0aa8e9cab28c36f83029ca55e1fe4957e6ceb0da14d0c3471dda8cd312",
+     "G2/fly_a_distance_supcon/seed-42.pt": "15cb085451427aae77998680debcd64600b976123aad1cb8dc952cfaa3ff4cba",
+     "G2/fly_b_on_fly_a_distance/seed-1337.pt": "ef0e403a0dedb1e379b2fd2a66a55a4e6de78ca5aba3fde88e2381434fd10649",
+     "G2/fly_b_on_fly_a_distance/seed-2026.pt": "35e0478d308539611ac51cf44bba8e8c04b5e651f48f0412c649af25018e1c08",
+     "G2/fly_b_on_fly_a_distance/seed-42.pt": "612afbaa9f787ff2f57654200529ec9fd5f5544c867584fe31aef33beec5bf28",
+     "G2/fly_b_on_fly_a_distance_supcon/seed-1337.pt": "cff623be78261bd7c3eb8ee1a46e932db187602ae06cd446eeb513520286cc1f",
+     "G2/fly_b_on_fly_a_distance_supcon/seed-2026.pt": "d3f4f4ab81a71585b2c27578b402b4ec8b06375ad0fb31278720a200ccb87659",
+     "G2/fly_b_on_fly_a_distance_supcon/seed-42.pt": "df2519782ecac30cdc2e4e57644eef1c0cc1dcf671fb1659a910cf415347f4ae",
+     "G2/fly_b_on_lda/seed-1337.pt": "51c6bebf480282ce4b6399d56bc2f1c3df688bf00f50a975973957327f77595c",
+     "G2/fly_b_on_lda/seed-2026.pt": "fabb359cea55cd1e4439814d868921a5f2cad17b846b416ea46f637cfef7e922",
+     "G2/fly_b_on_lda/seed-42.pt": "f596c7b720124cef9f102dca3c2332c4cc207a5aa6e27aab709bfb47a2b99d32"
+    }
+   }
+  },
+  "T4": {
+   "G1": {
+    "chosen_learning_rate": {
+     "fly_a": {
+      "distance": 0.001,
+      "distance_supcon": 0.01
+     },
+     "fly_b": {
+      "lda": 0.01,
+      "fly_a_distance": 0.01,
+      "fly_a_distance_supcon": 0.01
+     }
+    },
+    "final_epochs": {
+     "fly_a": {
+      "distance": 74,
+      "distance_supcon": 8
+     },
+     "fly_b": {
+      "lda": 6,
+      "fly_a_distance": 26,
+      "fly_a_distance_supcon": 10
+     }
+    },
+    "validation_macro_f1": {
+     "lda_to_svm": [
+      0.9132225789939039,
+      0.9132225789939039,
+      0.9132225789939039
+     ],
+     "fly_a_distance_to_svm": [
+      0.8549959134527036,
+      0.9062958101388316,
+      0.926098096960471
+     ],
+     "fly_a_distance_supcon_to_svm": [
+      0.9267741039177549,
+      0.9085144614409588,
+      0.9074495560936239
+     ],
+     "lda_to_fly_b": [
+      0.8430408840834721,
+      0.8091962563322823,
+      0.8177015875212312
+     ],
+     "fly_a_distance_to_fly_b": [
+      0.847799097417635,
+      0.9058497451399334,
+      0.894557755506798
+     ],
+     "fly_a_distance_supcon_to_fly_b": [
+      0.9337315039009955,
+      0.907940126325619,
+      0.8062940381309314
+     ]
+    },
+    "weights": {
+     "G1/fly_a_distance/seed-1337.pt": "1f04544a5a18fd04bebee45b030b1593373b3353b38280f415ed7c4c4f954726",
+     "G1/fly_a_distance/seed-2026.pt": "3eb17d45e8b39c43f3deb76899053977fda18d4f7820876ce1514aa1664e7a67",
+     "G1/fly_a_distance/seed-42.pt": "aa1b762f200084f592b80f5bed94f6fb94133a2819a50a51bf51b2c42e29d103",
+     "G1/fly_a_distance_supcon/seed-1337.pt": "1162e5329808eb9c6a78d83521b6f17c836885d4d75ed67f1d4bf9722a908679",
+     "G1/fly_a_distance_supcon/seed-2026.pt": "53b121bee3ca3511fa94a14f73cd9187765323ff7869fb856390a97497e28eba",
+     "G1/fly_a_distance_supcon/seed-42.pt": "910ecd1287594ce0112b5a5fa9c8462f31057a3f9c3ad32b04f1b2fead747308",
+     "G1/fly_b_on_fly_a_distance/seed-1337.pt": "3e160a500aba363c37bb07e441bc95e8caa90c6ab6f92c1a2abc2cb772ad8a22",
+     "G1/fly_b_on_fly_a_distance/seed-2026.pt": "8217853334ff91ae867e5a458432355cc0573f9ac012785f5be273ff2ce94804",
+     "G1/fly_b_on_fly_a_distance/seed-42.pt": "b1286c3b918c085e1b03b89262ecdf927454d1be32a83b59e35283e4bc7d799c",
+     "G1/fly_b_on_fly_a_distance_supcon/seed-1337.pt": "660aaf30d2b0f90d911ff86f8aa0985fd67b5b893a8ad321532fd9e8eb1df2b1",
+     "G1/fly_b_on_fly_a_distance_supcon/seed-2026.pt": "3da90c690a4932586d3543f6566bf148ade228dd35847d7a9742dafe2407dcf3",
+     "G1/fly_b_on_fly_a_distance_supcon/seed-42.pt": "46272231b1a12479756bf7d73071c971379a143c49287bc75cd49d574fb35b39",
+     "G1/fly_b_on_lda/seed-1337.pt": "4c290617caf8afc7eecfb38ccaadb6022c5c010adcb703bf6dfc77bbdcbf79ef",
+     "G1/fly_b_on_lda/seed-2026.pt": "572edf2844887ee14c41f1850902d1aef44a67a9e229c4b6fbbc0e334919ded2",
+     "G1/fly_b_on_lda/seed-42.pt": "bc11024a6f0cf5eb648d531e18019212eb503d17fa65fde2fb256fb5e5d20344"
+    }
+   },
+   "G2": {
+    "chosen_learning_rate": {
+     "fly_a": {
+      "distance": 0.003,
+      "distance_supcon": 0.003
+     },
+     "fly_b": {
+      "lda": 0.01,
+      "fly_a_distance": 0.01,
+      "fly_a_distance_supcon": 0.003
+     }
+    },
+    "final_epochs": {
+     "fly_a": {
+      "distance": 56,
+      "distance_supcon": 15
+     },
+     "fly_b": {
+      "lda": 6,
+      "fly_a_distance": 20,
+      "fly_a_distance_supcon": 21
+     }
+    },
+    "validation_macro_f1": {
+     "lda_to_svm": [
+      0.9132225789939039,
+      0.9132225789939039,
+      0.9132225789939039
+     ],
+     "fly_a_distance_to_svm": [
+      0.9134611233876356,
+      0.8928182976069085,
+      0.9064666536788103
+     ],
+     "fly_a_distance_supcon_to_svm": [
+      0.9143315519895221,
+      0.8920908829450676,
+      0.9079417122040073
+     ],
+     "lda_to_fly_b": [
+      0.88225677830941,
+      0.9062328722644327,
+      0.8695214707639212
+     ],
+     "fly_a_distance_to_fly_b": [
+      0.9467180614696687,
+      0.8647063522290059,
+      0.8841930579153339
+     ],
+     "fly_a_distance_supcon_to_fly_b": [
+      0.9066050671193862,
+      0.9058213804285031,
+      0.8737790255396918
+     ]
+    },
+    "weights": {
+     "G2/fly_a_distance/seed-1337.pt": "0f6b52df23844b5aa770bca296e2c091b76e21f5de0a39e5fdf97bc3b0f50445",
+     "G2/fly_a_distance/seed-2026.pt": "674dbc1c473e4877994f3c677e82a437171e03b199385855346950f6736865b1",
+     "G2/fly_a_distance/seed-42.pt": "7cfbc37e06787c9f780328916fca34a39ad4e525264763c0952fbf1f74323150",
+     "G2/fly_a_distance_supcon/seed-1337.pt": "9bc435d5d2d0a4a908075cc119f0511a8fb245c8a801971408d121045c1568ac",
+     "G2/fly_a_distance_supcon/seed-2026.pt": "091718e61c1ed82f892e19fc6361e1ada975cd1a10bc2790f5ce661fdc97a9ed",
+     "G2/fly_a_distance_supcon/seed-42.pt": "482cdd03010541c3265f28ec8ba2251458f945850017eed5da948e7f5cbee369",
+     "G2/fly_b_on_fly_a_distance/seed-1337.pt": "1133bdcdd676d040b1e804429a9a6a5a33c4582bb1c3e16ba9f2767f94925ae6",
+     "G2/fly_b_on_fly_a_distance/seed-2026.pt": "9a15f4a79b7c35340369056a839a1f6f8d010f7f17a5195d40529f2354b3b30b",
+     "G2/fly_b_on_fly_a_distance/seed-42.pt": "a42265702d44cfd344f8cb8190af893eeb99e27da8a1c1affc5290dc61b53134",
+     "G2/fly_b_on_fly_a_distance_supcon/seed-1337.pt": "dd65aa843220621b8a4cec2f188754e6a96c74eed1e14abdce0d8e4f54b91452",
+     "G2/fly_b_on_fly_a_distance_supcon/seed-2026.pt": "1fa640266b0a344ed64e68499c19975371f465a7f8bbd033fd352c6370fd5fec",
+     "G2/fly_b_on_fly_a_distance_supcon/seed-42.pt": "879b826c358cb8e2c6c7a06bae79f460cedce41e3664af2ce18938663a127f61",
+     "G2/fly_b_on_lda/seed-1337.pt": "5712d37ca9bec070e2c6252d7766a7ca9dd5fa6e0f4c41b3ea590e1f27cf4352",
+     "G2/fly_b_on_lda/seed-2026.pt": "60dbe20f65262dd11a35209092b31a38743253e4b4f2600cdbd21d4ad2f39341",
+     "G2/fly_b_on_lda/seed-42.pt": "fe547305d270aed2c1490ab3bab845f9e9a717f9a11d134d72698cf9897df670"
+    }
+   }
+  }
+ },
+ "t4_vs_t2": {
+  "G1": {
+   "lda_to_svm": {
+    "t2_mean": 0.913222578993904,
+    "t4_mean": 0.913222578993904,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "consistent": false
+   },
+   "fly_a_distance_to_svm": {
+    "t2_mean": 0.8951800558130335,
+    "t4_mean": 0.8957966068506688,
+    "per_seed": [
+     -0.051654081916380434,
+     0.006247135554380501,
+     0.04725659947490557
+    ],
+    "mean": 0.000616551037635212,
+    "consistent": false
+   },
+   "fly_a_distance_supcon_to_svm": {
+    "t2_mean": 0.938059885292286,
+    "t4_mean": 0.9142460404841125,
+    "per_seed": [
+     -0.013433361118829201,
+     -0.04458194825468542,
+     -0.01342622505100588
+    ],
+    "mean": -0.0238138448081735,
+    "consistent": true
+   },
+   "lda_to_fly_b": {
+    "t2_mean": 0.8793412626254348,
+    "t4_mean": 0.8233129093123286,
+    "per_seed": [
+     -0.056430806506639564,
+     -0.06362476188799548,
+     -0.0480294915446835
+    ],
+    "mean": -0.05602835331310618,
+    "consistent": true
+   },
+   "fly_a_distance_to_fly_b": {
+    "t2_mean": 0.885467320336482,
+    "t4_mean": 0.8827355326881222,
+    "per_seed": [
+     -0.04550622712938046,
+     -0.00013659421220024726,
+     0.03744745839650088
+    ],
+    "mean": -0.0027317876483599437,
+    "consistent": false
+   },
+   "fly_a_distance_supcon_to_fly_b": {
+    "t2_mean": 0.9140568567838815,
+    "t4_mean": 0.8826552227858486,
+    "per_seed": [
+     0.028014040052274702,
+     -0.03893956247682606,
+     -0.08327937956954701
+    ],
+    "mean": -0.03140163399803279,
+    "consistent": false
+   }
+  },
+  "G2": {
+   "lda_to_svm": {
+    "t2_mean": 0.913222578993904,
+    "t4_mean": 0.913222578993904,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "consistent": false
+   },
+   "fly_a_distance_to_svm": {
+    "t2_mean": 0.9222863330291564,
+    "t4_mean": 0.9042486915577848,
+    "per_seed": [
+     -0.019731046851223843,
+     -0.014235603939118824,
+     -0.020146273623772193
+    ],
+    "mean": -0.01803764147137162,
+    "consistent": false
+   },
+   "fly_a_distance_supcon_to_svm": {
+    "t2_mean": 0.9357020723613028,
+    "t4_mean": 0.904788049046199,
+    "per_seed": [
+     -0.01921850821238591,
+     -0.03543263549259368,
+     -0.038090926240331946
+    ],
+    "mean": -0.030914023315103845,
+    "consistent": true
+   },
+   "lda_to_fly_b": {
+    "t2_mean": 0.8756127035400119,
+    "t4_mean": 0.886003707112588,
+    "per_seed": [
+     0.03197631250655619,
+     0.00019272577707252214,
+     -0.000996027565900559
+    ],
+    "mean": 0.010391003572576052,
+    "consistent": false
+   },
+   "fly_a_distance_to_fly_b": {
+    "t2_mean": 0.9006449020010705,
+    "t4_mean": 0.8985391572046696,
+    "per_seed": [
+     0.02663990355842094,
+     -0.03609910814731365,
+     0.0031419701996896476
+    ],
+    "mean": -0.002105744796401021,
+    "consistent": false
+   },
+   "fly_a_distance_supcon_to_fly_b": {
+    "t2_mean": 0.9186867514137697,
+    "t4_mean": 0.8954018243625269,
+    "per_seed": [
+     -0.006814944186436467,
+     0.0035893751456503864,
+     -0.06662921211294182
+    ],
+    "mean": -0.023284927051242632,
+    "consistent": false
+   }
+  }
+ },
+ "brain": {
+  "T2": {
+   "G1|distance": {
+    "spread_sd_log_change": {
+     "fly_a": 0.03405837838848432,
+     "fly_b": 0.2808370888233185
+    },
+    "spearman_a_vs_b": 0.01684110760479379,
+    "inhibition_removed": {}
+   },
+   "G1|distance_supcon": {
+    "spread_sd_log_change": {
+     "fly_a": 0.01087080966681242,
+     "fly_b": 0.19070650140444437
+    },
+    "spearman_a_vs_b": 0.28049091084166805,
+    "inhibition_removed": {}
+   },
+   "G2|distance": {
+    "spread_sd_log_change": {
+     "fly_a": 0.0630784531434377,
+     "fly_b": 0.27768317858378094
+    },
+    "spearman_a_vs_b": 0.05184830603030627,
+    "inhibition_removed": {
+     "fly_a": 0.12300706200789628,
+     "fly_b": 0.07139745853860902
+    }
+   },
+   "G2|distance_supcon": {
+    "spread_sd_log_change": {
+     "fly_a": 0.029162703081965446,
+     "fly_b": 0.19281192123889923
+    },
+    "spearman_a_vs_b": 0.14870263634401126,
+    "inhibition_removed": {
+     "fly_a": 0.03075474032438315,
+     "fly_b": 0.021386399660463296
+    }
+   }
+  },
+  "T4": {
+   "G1|distance": {
+    "spread_sd_log_change": {
+     "fly_a": 0.05001721034447352,
+     "fly_b": 0.42406795422236127
+    },
+    "spearman_a_vs_b": -0.20195409930660513,
+    "inhibition_removed": {}
+   },
+   "G1|distance_supcon": {
+    "spread_sd_log_change": {
+     "fly_a": 0.08460777004559834,
+     "fly_b": 0.3190489212671916
+    },
+    "spearman_a_vs_b": -0.13679709820833774,
+    "inhibition_removed": {}
+   },
+   "G2|distance": {
+    "spread_sd_log_change": {
+     "fly_a": 0.09433226784070332,
+     "fly_b": 0.7888543208440145
+    },
+    "spearman_a_vs_b": 0.08394669102482565,
+    "inhibition_removed": {
+     "fly_a": 0.11628016623846278,
+     "fly_b": 0.07164180416080164
+    }
+   },
+   "G2|distance_supcon": {
+    "spread_sd_log_change": {
+     "fly_a": 0.056464857111374535,
+     "fly_b": 0.534991721312205
+    },
+    "spearman_a_vs_b": 0.134339539389794,
+    "inhibition_removed": {
+     "fly_a": 0.0021822515305017034,
+     "fly_b": 0.047372869933213026
+    }
+   }
+  }
+ },
+ "test": {
+  "selected_fly_model": "T2/G2/fly_a_distance_supcon_to_fly_b",
+  "macro_f1": {
+   "T2/G1/lda_to_svm": {
+    "mean": 0.8993516761543328,
+    "std": 0.0
+   },
+   "T2/G1/fly_a_distance_to_svm": {
+    "mean": 0.8004672857588314,
+    "std": 0.028681497668721554
+   },
+   "T2/G1/fly_a_distance_supcon_to_svm": {
+    "mean": 0.9136777085120364,
+    "std": 0.03266086117952524
+   },
+   "T2/G1/lda_to_fly_b": {
+    "mean": 0.8753731160181445,
+    "std": 0.02827205137119519
+   },
+   "T2/G1/fly_a_distance_to_fly_b": {
+    "mean": 0.8142708452984566,
+    "std": 0.02998823678778638
+   },
+   "T2/G1/fly_a_distance_supcon_to_fly_b": {
+    "mean": 0.8686020463004364,
+    "std": 0.0329282611442876
+   },
+   "T2/G2/lda_to_svm": {
+    "mean": 0.8993516761543328,
+    "std": 0.0
+   },
+   "T2/G2/fly_a_distance_to_svm": {
+    "mean": 0.7683527986936287,
+    "std": 0.02319760157352019
+   },
+   "T2/G2/fly_a_distance_supcon_to_svm": {
+    "mean": 0.9223088528077582,
+    "std": 0.014352864722390266
+   },
+   "T2/G2/lda_to_fly_b": {
+    "mean": 0.8572462017638619,
+    "std": 0.004889324538664467
+   },
+   "T2/G2/fly_a_distance_to_fly_b": {
+    "mean": 0.8212392365851976,
+    "std": 0.011504343499797105
+   },
+   "T2/G2/fly_a_distance_supcon_to_fly_b": {
+    "mean": 0.8869540815818494,
+    "std": 0.018434003808457295
+   },
+   "T4/G1/lda_to_svm": {
+    "mean": 0.8993516761543328,
+    "std": 0.0
+   },
+   "T4/G1/fly_a_distance_to_svm": {
+    "mean": 0.7783112719883182,
+    "std": 0.034716171428882774
+   },
+   "T4/G1/fly_a_distance_supcon_to_svm": {
+    "mean": 0.901035514419967,
+    "std": 0.02502863924460949
+   },
+   "T4/G1/lda_to_fly_b": {
+    "mean": 0.8522700220149866,
+    "std": 0.01283445276868993
+   },
+   "T4/G1/fly_a_distance_to_fly_b": {
+    "mean": 0.794527034756074,
+    "std": 0.025425696606204286
+   },
+   "T4/G1/fly_a_distance_supcon_to_fly_b": {
+    "mean": 0.8677413858006203,
+    "std": 0.012369059622579762
+   },
+   "T4/G2/lda_to_svm": {
+    "mean": 0.8993516761543328,
+    "std": 0.0
+   },
+   "T4/G2/fly_a_distance_to_svm": {
+    "mean": 0.7990750748719117,
+    "std": 0.02024368058679119
+   },
+   "T4/G2/fly_a_distance_supcon_to_svm": {
+    "mean": 0.8960713755260473,
+    "std": 0.010606395950833831
+   },
+   "T4/G2/lda_to_fly_b": {
+    "mean": 0.8873004504110829,
+    "std": 0.021182648705939434
+   },
+   "T4/G2/fly_a_distance_to_fly_b": {
+    "mean": 0.8025135784266535,
+    "std": 0.05513266326740978
+   },
+   "T4/G2/fly_a_distance_supcon_to_fly_b": {
+    "mean": 0.9079446937861051,
+    "std": 0.017587943979645464
+   },
+   "e5_logistic_regression": {
+    "mean": 0.7907530250176291,
+    "std": 0.0
+   },
+   "e5_mlp": {
+    "mean": 0.8446153846153847,
+    "std": 0.0
+   },
+   "e5_lda_logistic": {
+    "mean": 0.8907830256330398,
+    "std": 0.0
+   }
+  }
+ }
+}

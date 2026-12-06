@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A reproducibility study of Drosophila connectome-informed classification on synthetic Taiwanese customer-service dialogues.">
+    <title>Drosophila Connectome-Informed Dialogue Classification</title>
+    <link rel="stylesheet" href="./site.css">
+    <script defer src="./site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Project home">
+        <span class="wordmark-mark" aria-hidden="true">DC</span>
+        <span class="wordmark-text">CONNECTOME<br><span>RESEARCH NOTE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#study" data-i18n="navStudy">Study</a>
+        <a href="#method" data-i18n="navMethod">Method</a>
+        <a href="#results" data-i18n="navResults">Results</a>
+        <a href="#reproduce" data-i18n="navReproduce">Reproduce</a>
+      </nav>
+      <div class="header-actions">
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Traditional Chinese">繁中</button>
+        <a class="header-github" data-repo-link href="https://github.com/" target="_blank" rel="noreferrer">
+          <span data-i18n="viewCode">View code</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section-shell" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">REPRODUCIBLE RESEARCH PROJECT</span></p>
+          <h1>
+            <span data-i18n="heroTitleA">Drosophila connectome-</span><br>
+            <span data-i18n="heroTitleB">informed dialogue</span><br>
+            <span class="title-accent" data-i18n="heroTitleC">classification.</span>
+          </h1>
+          <p class="hero-description" data-i18n="heroDescription">A reproducibility study using synthetic Taiwanese 1999 customer-service dialogues to examine graph-informed text classification.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#results"><span data-i18n="exploreResults">Explore results</span><span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" data-repo-link href="https://github.com/" target="_blank" rel="noreferrer"><span data-i18n="openRepository">Open repository</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note"><span class="note-mark">i</span><span data-i18n="syntheticNote">Synthetic benchmark · not a real-world service evaluation</span></p>
+        </div>
+        <div class="hero-visual" aria-label="Schematic visualization of the 500-neuron subgraph" data-i18n-aria="networkAria">
+          <div class="visual-topline"><span data-i18n="networkLabel">SIGNED CONNECTOME SUBGRAPH</span><span class="live-indicator"><i></i><span data-i18n="networkLive">LIVE VIEW</span></span></div>
+          <div class="network-frame">
+            <canvas id="network-canvas" aria-hidden="true"></canvas>
+            <div class="network-label network-label-left"><span></span><span data-i18n="inputNodes">INPUT</span></div>
+            <div class="network-label network-label-right"><span data-i18n="outputNodes">READOUT</span><span></span></div>
+            <div class="network-center-label"><span>G1 <b>↔</b> G2</span><small data-i18n="networkToggleHint">toggle below</small></div>
+          </div>
+          <div class="network-controls">
+            <div class="network-legend"><span><i class="legend-dot excitatory"></i><span data-i18n="excitatory">Excitatory</span></span><span><i class="legend-dot inhibitory"></i><span data-i18n="inhibitory">Inhibitory</span></span></div>
+            <div class="segmented-control" role="group" aria-label="Choose graph variant" data-i18n-aria="graphGroupLabel">
+              <button type="button" class="graph-toggle is-active" data-graph="G1" aria-pressed="true">G1</button>
+              <button type="button" class="graph-toggle" data-graph="G2" aria-pressed="false">G2</button>
+            </div>
+          </div>
+          <p class="visual-caption" data-i18n="visualCaption">500 neurons · 6,691 directed connections · 1 in 4 edges shown · deterministic layout</p>
+        </div>
+        <div class="hero-bottomline">
+          <span data-i18n="projectIdentifier">TAIPEI 1999 · DATASET V2.0.0</span>
+          <span class="scroll-cue"><i></i><span data-i18n="scrollToExplore">SCROLL TO EXPLORE</span></span>
+          <span data-i18n="studyIdentifier">G1 / G2 · T = 2 / 4</span>
+        </div>
+      </section>
+
+      <section class="study-section section-shell section-pad" id="study">
+        <div class="section-heading">
+          <p class="section-index">01 / <span data-i18n="studyKicker">THE STUDY</span></p>
+          <h2 data-i18n="studyTitle">Can a connectome shape a text classifier?</h2>
+        </div>
+        <div class="study-grid">
+          <p class="study-lede" data-i18n="studyLead">This project adapts the wiring of a fruit-fly central nervous system into a sparse computational graph, then uses that graph to transform text features and classify synthetic public-service calls.</p>
+          <div class="study-details">
+            <p data-i18n="studyDetail">The experiment compares two graph variants: G1 treats every connection as excitatory; G2 assigns fixed signs from neurotransmitter labels. Message passing runs for two or four steps, with text embeddings and conventional models as references.</p>
+            <div class="study-question"><span>?</span><p data-i18n="researchQuestion">Does preserving signed connectome structure change classification quality across model depth?</p></div>
+          </div>
+        </div>
+        <div class="stat-grid" aria-label="Project at a glance">
+          <article class="stat-card"><span class="stat-value">500</span><span class="stat-label" data-i18n="statNeurons">neurons in each subgraph</span><span class="stat-foot">MaleCNS v1.0</span></article>
+          <article class="stat-card"><span class="stat-value">6,691</span><span class="stat-label" data-i18n="statEdges">directed connections</span><span class="stat-foot" data-i18n="statShared">shared by G1 and G2</span></article>
+          <article class="stat-card"><span class="stat-value">1,000</span><span class="stat-label" data-i18n="statCalls">synthetic dialogues</span><span class="stat-foot">5 classes · 200 each</span></article>
+          <article class="stat-card"><span class="stat-value">384 → 32</span><span class="stat-label" data-i18n="statDimensions">embedding dimensions</span><span class="stat-foot">multilingual E5 → Fly A</span></article>
+        </div>
+      </section>
+
+      <section class="method-section section-shell section-pad" id="method">
+        <div class="section-heading section-heading-row">
+          <div><p class="section-index">02 / <span data-i18n="methodKicker">METHOD</span></p><h2 data-i18n="methodTitle">From dialogue to graph readout.</h2></div>
+          <p class="section-intro" data-i18n="methodIntro">A compact pipeline separates language representation, graph propagation and classification.</p>
+        </div>
+        <div class="pipeline">
+          <article class="pipeline-step">
+            <span class="step-number">01</span><div class="step-icon icon-dialogue" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3 data-i18n="step1Title">Synthetic dialogues</h3><p data-i18n="step1Body">1,000 generated transcripts across five municipal-service categories. A fixed split reserves 700 for training and 150 for validation.</p>
+            <span class="step-meta">700 TRAIN / 150 VALIDATION / 150 TEST</span>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <article class="pipeline-step">
+            <span class="step-number">02</span><div class="step-icon icon-vector" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3 data-i18n="step2Title">Text representation</h3><p data-i18n="step2Body">The multilingual E5-small encoder maps each transcript to a 384-dimensional vector. Baselines classify these features directly.</p>
+            <span class="step-meta">MULTILINGUAL E5-SMALL</span>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <article class="pipeline-step pipeline-step-featured">
+            <span class="step-number">03</span><div class="step-icon icon-graph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <h3 data-i18n="step3Title">Connectome core</h3><p data-i18n="step3Body">A 500-neuron MaleCNS-derived graph passes signals for T = 2 or T = 4 steps. Fly A learns a 32-dimensional representation.</p>
+            <span class="step-meta">G1 / G2 · 32 INPUT / 32 READOUT</span>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <article class="pipeline-step">
+            <span class="step-number">04</span><div class="step-icon icon-classify" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <h3 data-i18n="step4Title">Five-way readout</h3><p data-i18n="step4Body">Fly B or an SVM reads graph representations and predicts one of five service-request categories. Macro-F1 is reported.</p>
+            <span class="step-meta">MACRO-F1 · 3 SEEDS</span>
+          </article>
+        </div>
+        <div class="class-strip"><span data-i18n="categoriesLabel">FIVE CATEGORIES</span><span data-i18n="category1">Sidewalk maintenance</span><span data-i18n="category2">Road defects</span><span data-i18n="category3">Park maintenance</span><span data-i18n="category4">Waste-truck service</span><span data-i18n="category5">Street cleaning</span></div>
+      </section>
+
+      <section class="results-section section-pad" id="results">
+        <div class="section-shell">
+          <div class="section-heading section-heading-row">
+            <div><p class="section-index">03 / <span data-i18n="resultsKicker">RESULTS</span></p><h2 data-i18n="resultsTitle">Compare the full model set.</h2></div>
+            <p class="section-intro" data-i18n="resultsIntro">Macro-F1 across both graph variants, message-passing depths and embedding baselines.</p>
+          </div>
+          <div class="results-panel">
+            <div class="results-toolbar">
+              <div class="control-cluster"><span class="control-label" data-i18n="depthLabel">MESSAGE-PASSING DEPTH</span><div class="segmented-control" role="group" aria-label="Select message passing depth" data-i18n-aria="depthGroupLabel"><button type="button" class="result-toggle is-active" data-depth="T2" aria-pressed="true">T = 2</button><button type="button" class="result-toggle" data-depth="T4" aria-pressed="false">T = 4</button></div></div>
+              <div class="control-cluster"><span class="control-label" data-i18n="splitLabel">DATA SPLIT</span><div class="segmented-control split-control" role="group" aria-label="Select evaluation split" data-i18n-aria="splitGroupLabel"><button type="button" class="split-toggle is-active" data-split="validation" aria-pressed="true" data-i18n="validationLabel">Validation</button><button type="button" class="split-toggle" data-split="test" aria-pressed="false" data-i18n="testLabel">Original test</button></div></div>
+            </div>
+            <div class="chart-heading"><div><span class="chart-eyebrow" data-i18n="chartEyebrow">FIVE-CLASS CLASSIFICATION</span><h3 data-i18n="metricMacroF1">Macro-F1 score</h3></div><div class="chart-legend"><span><i class="legend-dot graph-one"></i>G1</span><span><i class="legend-dot graph-two"></i>G2</span><span><i class="legend-dot baseline"></i><span data-i18n="referenceModel">Reference</span></span></div></div>
+            <div class="chart-axis" aria-hidden="true"><span>0.00</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div>
+            <div id="results-chart" class="results-chart" aria-live="polite"><p class="loading-message" data-i18n="loadingResults">Loading project results…</p></div>
+            <p class="chart-caption" id="chart-caption" data-i18n="validationCaption">Validation scores are mean ± sample SD across three seeds. Higher is better.</p>
+            <div class="result-caveat"><span class="caveat-icon">!</span><p data-i18n="testCaveat">The test split was evaluated once in the original experiment after model selection. The current reproduction reran training and validation; it did not reopen the test set.</p></div>
+            <p class="interpretation-note" data-i18n="interpretationNote">On validation, E5 logistic regression reached 0.953 Macro-F1. Graph-model results vary by objective, readout and depth; no single score captures the comparison.</p>
+          </div>
+          <div class="results-footnote"><span data-i18n="resultFootnote">Data: synthetic transcripts, automatic quality checks passed; no human review. Results do not estimate real-world Taipei 1999 service performance.</span><a data-repo-path="reference/REPORT_RESULTS.md" data-i18n="fullReportLink" href="https://github.com/">Read the full report ↗</a></div>
+        </div>
+      </section>
+
+      <section class="reproduce-section section-shell section-pad" id="reproduce">
+        <div class="section-heading section-heading-row">
+          <div><p class="section-index">04 / <span data-i18n="reproduceKicker">REPRODUCIBILITY</span></p><h2 data-i18n="reproduceTitle">Built to be retraced.</h2></div>
+          <p class="section-intro" data-i18n="reproduceIntro">The repository includes the scripts, dataset split, source hashes and reports needed to follow the experiment.</p>
+        </div>
+        <div class="reproduce-grid">
+          <div class="reproduce-list">
+            <article><span>01</span><div><h3 data-i18n="reproStep1Title">Download and verify sources</h3><p data-i18n="reproStep1Body">MaleCNS v1.0 and the pinned multilingual E5 snapshot are checked against recorded SHA-256 hashes.</p></div><span class="repro-arrow">↗</span></article>
+            <article><span>02</span><div><h3 data-i18n="reproStep2Title">Build the signed subgraphs</h3><p data-i18n="reproStep2Body">A fixed hash-seeded selection procedure produces the same 500-neuron G1 and G2 subgraphs.</p></div><span class="repro-arrow">↗</span></article>
+            <article><span>03</span><div><h3 data-i18n="reproStep3Title">Run and compare</h3><p data-i18n="reproStep3Body">The numbered scripts run from source preparation through validation, with a verifier for saved results.</p></div><span class="repro-arrow">↗</span></article>
+          </div>
+          <aside class="repro-card">
+            <p class="repro-card-kicker" data-i18n="environmentLabel">REPRODUCTION ENVIRONMENT</p><div class="repro-python"><span>Python</span><strong>3.14.3</strong></div><div class="repro-detail"><span data-i18n="computeLabel">Approx. disk space</span><strong>25 GB</strong></div><div class="repro-detail"><span data-i18n="runLabel">Run the pipeline</span><code>python run_all.py</code></div>
+            <a class="button button-light" data-repo-path="README.md" href="https://github.com/"><span data-i18n="readInstructions">Read run instructions</span><span aria-hidden="true">↗</span></a>
+            <p class="repro-card-note" data-i18n="runNote">The full replay takes about 1.5–2 hours sequentially on the original setup.</p>
+          </aside>
+        </div>
+        <div class="citation-block">
+          <div><p class="section-index" data-i18n="sourcesKicker">DATA & CITATIONS</p><p data-i18n="citationText">Connectome data: Berg et al., Cell (2026), MaleCNS v1.0, CC BY 4.0. The synthetic-dialogue taxonomy is based on Taipei City open-data categories. Glutamate sign choice follows Shiu et al., Nature (2024).</p></div>
+          <div class="citation-links"><a href="https://doi.org/10.1016/j.cell.2026.08.015" target="_blank" rel="noreferrer">Berg et al. ↗</a><a href="https://doi.org/10.1038/s41586-024-07763-9" target="_blank" rel="noreferrer">Shiu et al. ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0 ↗</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-inner"><a class="footer-mark" href="#top">DC <span data-i18n="footerMark">CONNECTOME STUDY</span></a><p data-i18n="footerText">An independent computational experiment. Interpret findings within the limits of its synthetic data and reproduction scope.</p><a class="back-to-top" href="#top"><span data-i18n="backToTop">Back to top</span><span aria-hidden="true">↑</span></a></div>
+    </footer>
+  </body>
+</html>

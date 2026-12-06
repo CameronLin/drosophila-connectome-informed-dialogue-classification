@@ -1,0 +1,33 @@
+[T=4   256.3s] G1 A distance lr=0.001: OOF SVM F1 0.9121
+[T=4   459.7s] G1 A distance lr=0.003: OOF SVM F1 0.9056
+[T=4   678.8s] G1 A distance lr=0.01: OOF SVM F1 0.9019
+[T=4   802.4s] G1 A distance_supcon lr=0.001: OOF SVM F1 0.9288
+[T=4   884.2s] G1 A distance_supcon lr=0.003: OOF SVM F1 0.9352
+[T=4   973.4s] G1 A distance_supcon lr=0.01: OOF SVM F1 0.9382
+[T=4  1122.3s] G1 B lda lr=0.001: OOF Fly B F1 0.8248
+[T=4  1221.3s] G1 B lda lr=0.003: OOF Fly B F1 0.8292
+[T=4  1298.6s] G1 B lda lr=0.01: OOF Fly B F1 0.8339
+[T=4  1540.8s] G1 B fly_a_distance lr=0.001: OOF Fly B F1 0.9001
+[T=4  1712.4s] G1 B fly_a_distance lr=0.003: OOF Fly B F1 0.9178
+[T=4  1829.1s] G1 B fly_a_distance lr=0.01: OOF Fly B F1 0.9257
+[T=4  1963.1s] G1 B fly_a_distance_supcon lr=0.001: OOF Fly B F1 0.9282
+[T=4  2084.8s] G1 B fly_a_distance_supcon lr=0.003: OOF Fly B F1 0.9311
+[T=4  2203.2s] G1 B fly_a_distance_supcon lr=0.01: OOF Fly B F1 0.9342
+[T=4  2270.7s] G1 final: fly_a_distance_to_svm 0.8958, fly_a_distance_supcon_to_svm 0.9142, lda_to_svm 0.9132, lda_to_fly_b 0.8233, fly_a_distance_to_fly_b 0.8827, fly_a_distance_supcon_to_fly_b 0.8827
+[T=4  2531.0s] G2 A distance lr=0.001: OOF SVM F1 0.9115
+[T=4  2724.0s] G2 A distance lr=0.003: OOF SVM F1 0.9189
+[T=4  2933.1s] G2 A distance lr=0.01: OOF SVM F1 0.9009
+[T=4  3063.2s] G2 A distance_supcon lr=0.001: OOF SVM F1 0.9441
+[T=4  3194.1s] G2 A distance_supcon lr=0.003: OOF SVM F1 0.9484
+[T=4  3289.5s] G2 A distance_supcon lr=0.01: OOF SVM F1 0.9483
+[T=4  3411.9s] G2 B lda lr=0.001: OOF Fly B F1 0.8425
+[T=4  3502.9s] G2 B lda lr=0.003: OOF Fly B F1 0.8469
+[T=4  3578.7s] G2 B lda lr=0.01: OOF Fly B F1 0.8498
+[T=4  3783.0s] G2 B fly_a_distance lr=0.001: OOF Fly B F1 0.9118
+[T=4  3906.9s] G2 B fly_a_distance lr=0.003: OOF Fly B F1 0.9207
+[T=4  3984.3s] G2 B fly_a_distance lr=0.01: OOF Fly B F1 0.9249
+[T=4  4131.7s] G2 B fly_a_distance_supcon lr=0.001: OOF Fly B F1 0.9504
+[T=4  4232.0s] G2 B fly_a_distance_supcon lr=0.003: OOF Fly B F1 0.9513
+[T=4  4299.9s] G2 B fly_a_distance_supcon lr=0.01: OOF Fly B F1 0.9508
+[T=4  4338.5s] G2 final: fly_a_distance_to_svm 0.9042, fly_a_distance_supcon_to_svm 0.9048, lda_to_svm 0.9132, lda_to_fly_b 0.8860, fly_a_distance_to_fly_b 0.8985, fly_a_distance_supcon_to_fly_b 0.8954
+[T=4  4338.6s] 完成,寫入 C:\Users\polarbear\AppData\Local\FlyCall-1999-G1G2\verify-results\T4
