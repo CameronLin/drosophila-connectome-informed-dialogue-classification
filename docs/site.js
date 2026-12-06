@@ -5,7 +5,12 @@ const COPY = {
     heroDescription: "A reproducibility study using synthetic Taiwanese 1999 customer-service dialogues to examine graph-informed text classification.",
     exploreResults: "Explore results", openRepository: "Open repository", syntheticNote: "Synthetic benchmark · not a real-world service evaluation",
     networkLabel: "SIGNED CONNECTOME SUBGRAPH", networkLive: "LIVE VIEW", inputNodes: "INPUT", outputNodes: "READOUT", networkToggleHint: "toggle below",
-    excitatory: "Excitatory", inhibitory: "Inhibitory", visualCaption: "500 neurons · 6,691 directed connections · 1 in 4 edges shown · deterministic layout",
+    excitatory: "Excitatory", inhibitory: "Inhibitory", visualCaption: "500 neurons · 6,691 directed connections · 1 in 4 edges shown · deterministic circular layout",
+    rotationPause: "Pause rotation", rotationResume: "Resume rotation", playHops: "Animate one-hop to two-hop expansion",
+    hopGroupLabel: "Select BFS hop layer", hopSeed: "Start", hopOne: "1 hop", hopTwo: "2 hops",
+    hopStatusReady: "From seed 810979. Layers show the undirected BFS used to select the subgraph.",
+    hopStatusSeed: "Start neuron 810979 · 1 neuron", hopStatusOne: "1 hop · 242 selected neighbors",
+    hopStatusTwo: "2 hops · 257 additional neurons · 500 total",
     projectIdentifier: "TAIPEI 1999 · DATASET V2.0.0", scrollToExplore: "SCROLL TO EXPLORE", studyIdentifier: "G1 / G2 · T = 2 / 4",
     studyKicker: "THE STUDY", studyTitle: "Can a connectome shape a text classifier?",
     studyLead: "This project adapts the wiring of a fruit-fly central nervous system into a sparse computational graph, then uses that graph to transform text features and classify synthetic public-service calls.",
@@ -34,7 +39,7 @@ const COPY = {
     citationText: "Connectome data: Berg et al., Cell (2026), MaleCNS v1.0, CC BY 4.0. The synthetic-dialogue taxonomy is based on Taipei City open-data categories. Glutamate sign choice follows Shiu et al., Nature (2024).",
     footerMark: "CONNECTOME STUDY", footerText: "An independent computational experiment. Interpret findings within the limits of its synthetic data and reproduction scope.", backToTop: "Back to top",
     noResults: "Project result data could not be loaded. See the repository report for full tables.", nSeeds: "3 seeds", graphFree: "graph-independent", baseline: "baseline", connectomeBased: "connectome model",
-    graphGroupLabel: "Choose graph variant", depthGroupLabel: "Select message passing depth", splitGroupLabel: "Select evaluation split", networkAria: "Schematic visualization of the 500-neuron subgraph", pageTitle: "Drosophila Connectome-Informed Dialogue Classification"
+    graphGroupLabel: "Choose graph variant", depthGroupLabel: "Select message passing depth", splitGroupLabel: "Select evaluation split", networkAria: "Rotating schematic of the 500-neuron subgraph. Use the controls to animate its one-hop and two-hop selection layers.", pageTitle: "Drosophila Connectome-Informed Dialogue Classification"
   },
   zh: {
     skipLink: "跳至主要內容", navStudy: "研究問題", navMethod: "方法", navResults: "結果", navReproduce: "重現方式", viewCode: "查看程式",
@@ -42,7 +47,12 @@ const COPY = {
     heroDescription: "使用合成的臺北 1999 客服對話，研究連接組圖結構如何參與文字分類，並整理完整重現流程。",
     exploreResults: "查看實驗結果", openRepository: "開啟程式庫", syntheticNote: "合成資料基準 · 不代表真實服務表現",
     networkLabel: "帶正負號的連接組子圖", networkLive: "即時圖示", inputNodes: "輸入點", outputNodes: "讀出點", networkToggleHint: "可在下方切換",
-    excitatory: "興奮性", inhibitory: "抑制性", visualCaption: "500 個神經元 · 6,691 條有向連接 · 顯示四分之一連線 · 確定性示意排版",
+    excitatory: "興奮性", inhibitory: "抑制性", visualCaption: "500 個神經元 · 6,691 條有向連接 · 顯示四分之一連線 · 確定性圓形排版",
+    rotationPause: "暫停旋轉", rotationResume: "恢復旋轉", playHops: "播放一跳至二跳擴展",
+    hopGroupLabel: "選擇 BFS 跳數層", hopSeed: "起點", hopOne: "一跳", hopTwo: "二跳",
+    hopStatusReady: "從起點 810979 開始；動畫呈現子圖選取時的無向 BFS 層次。",
+    hopStatusSeed: "起點 810979 · 1 個神經元", hopStatusOne: "一跳 · 選入 242 個鄰接神經元",
+    hopStatusTwo: "二跳 · 再選入 257 個，合計 500 個神經元",
     projectIdentifier: "臺北 1999 · 資料集 V2.0.0", scrollToExplore: "向下瀏覽", studyIdentifier: "G1 / G2 · T = 2 / 4",
     studyKicker: "研究問題", studyTitle: "連接組結構能塑造文字分類器嗎？",
     studyLead: "本專案將果蠅中樞神經系統的連線轉為稀疏計算圖，再以此圖轉換文字特徵，分類合成的公共服務通話。",
@@ -71,7 +81,7 @@ const COPY = {
     citationText: "連接組資料：Berg 等人，Cell（2026），MaleCNS v1.0，CC BY 4.0。合成對話分類參考臺北市開放資料；麩胺酸正負號設定參考 Shiu 等人，Nature（2024）。",
     footerMark: "連接組研究", footerText: "本專案為獨立計算實驗，結果應依合成資料與重現範圍審慎解讀。", backToTop: "回到頂端",
     noResults: "無法載入專案結果，完整數值請見程式庫報告。", nSeeds: "3 個種子", graphFree: "不使用圖結構", baseline: "基準模型", connectomeBased: "連接組模型",
-    graphGroupLabel: "選擇圖結構版本", depthGroupLabel: "選擇訊號傳遞深度", splitGroupLabel: "選擇評估資料切分", networkAria: "500 神經元子圖的示意圖", pageTitle: "果蠅連接組引導的合成對話分類研究"
+    graphGroupLabel: "選擇圖結構版本", depthGroupLabel: "選擇訊號傳遞深度", splitGroupLabel: "選擇評估資料切分", networkAria: "500 神經元子圖的旋轉示意圖。可使用控制項播放一跳及二跳選取層次。", pageTitle: "果蠅連接組引導的合成對話分類研究"
   }
 };
 
@@ -93,9 +103,18 @@ const SOURCE_BRANCH = "main";
 let locale = "en";
 let reportData;
 let graphData;
+let hopDistances = new Map();
 let activeDepth = "T2";
 let activeSplit = "validation";
 let activeGraph = "G1";
+let activeHopStage = -1;
+let activeHopStatusKey = "hopStatusReady";
+let rotationAngle = 0;
+let rotationEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pointerOverNetwork = false;
+let rotationFrame = 0;
+let previousFrameTime = 0;
+let hopTimers = [];
 
 function translatePage() {
   document.documentElement.lang = locale === "zh" ? "zh-Hant" : "en";
@@ -111,7 +130,42 @@ function translatePage() {
   const languageToggle = document.getElementById("language-toggle");
   languageToggle.textContent = locale === "en" ? "繁中" : "EN";
   languageToggle.setAttribute("aria-label", locale === "en" ? "切換為繁體中文" : "Switch to English");
+  syncRotationButton();
+  updateHopStatus();
   renderResults();
+}
+
+function syncRotationButton() {
+  const button = document.getElementById("rotation-toggle");
+  if (!button) return;
+  button.setAttribute("aria-pressed", String(rotationEnabled));
+  button.querySelector(".rotation-icon").textContent = rotationEnabled ? "Ⅱ" : "▶";
+  button.querySelector("[data-i18n]").textContent = COPY[locale][rotationEnabled ? "rotationPause" : "rotationResume"];
+}
+
+function updateHopStatus() {
+  const status = document.getElementById("hop-status");
+  if (status) status.textContent = COPY[locale][activeHopStatusKey];
+  document.querySelectorAll(".hop-step").forEach((button) => {
+    const selected = Number(button.dataset.hopStage) === activeHopStage;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+}
+
+function setHopStage(stage, statusKey) {
+  activeHopStage = stage;
+  activeHopStatusKey = statusKey;
+  updateHopStatus();
+  drawNetwork();
+}
+
+function playHopAnimation() {
+  hopTimers.forEach(window.clearTimeout);
+  hopTimers = [];
+  setHopStage(0, "hopStatusSeed");
+  hopTimers.push(window.setTimeout(() => setHopStage(1, "hopStatusOne"), 850));
+  hopTimers.push(window.setTimeout(() => setHopStage(2, "hopStatusTwo"), 1700));
 }
 
 function sampleStats(values) {
@@ -186,23 +240,51 @@ function seededUnit(value) {
   return (number >>> 0) / 4294967296;
 }
 
+function findHopDistances(graph) {
+  const adjacency = new Map(graph.node_ids.map((id) => [id, new Set()]));
+  graph.edges.forEach(([source, target]) => {
+    adjacency.get(source)?.add(target);
+    adjacency.get(target)?.add(source);
+  });
+  const distances = new Map([[810979, 0]]);
+  const queue = [810979];
+  for (let index = 0; index < queue.length; index += 1) {
+    const source = queue[index];
+    if (distances.get(source) >= 2) continue;
+    adjacency.get(source)?.forEach((target) => {
+      if (!distances.has(target)) {
+        distances.set(target, distances.get(source) + 1);
+        queue.push(target);
+      }
+    });
+  }
+  return distances;
+}
+
 function drawNetwork() {
   const canvas = document.getElementById("network-canvas");
   if (!canvas || !graphData) return;
   const bounds = canvas.getBoundingClientRect();
   if (!bounds.width || !bounds.height) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(bounds.width * dpr);
-  canvas.height = Math.round(bounds.height * dpr);
+  const pixelWidth = Math.round(bounds.width * dpr);
+  const pixelHeight = Math.round(bounds.height * dpr);
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+  }
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, bounds.width, bounds.height);
-
-  const ids = graphData.node_ids;
   const cx = bounds.width / 2;
   const cy = bounds.height / 2;
-  const radiusX = bounds.width * .39;
-  const radiusY = bounds.height * .43;
+  const radius = Math.min(bounds.width * .43, bounds.height * .46);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rotationAngle);
+  ctx.translate(-cx, -cy);
+
+  const ids = graphData.node_ids;
   const signs = new Map(graphData.node_signs.map(([id, sign]) => [id, activeGraph === "G1" ? 1 : sign]));
   const inputIds = new Set(graphData.input_node_ids);
   const outputIds = new Set(graphData.output_node_ids);
@@ -212,8 +294,8 @@ function drawNetwork() {
     const radial = Math.sqrt((index + .5) / ids.length);
     const jitter = (seededUnit(id) - .5) * .08;
     positions.set(id, {
-      x: cx + Math.cos(angle) * radiusX * (radial + jitter),
-      y: cy + Math.sin(angle) * radiusY * (radial + jitter)
+      x: cx + Math.cos(angle) * radius * (radial + jitter),
+      y: cy + Math.sin(angle) * radius * (radial + jitter)
     });
   });
 
@@ -224,29 +306,66 @@ function drawNetwork() {
     const end = positions.get(target);
     if (!start || !end) return;
     const inhibitory = signs.get(source) < 0;
+    const sourceHop = hopDistances.get(source) ?? Number.POSITIVE_INFINITY;
+    const targetHop = hopDistances.get(target) ?? Number.POSITIVE_INFINITY;
+    const activeEdge = activeHopStage < 0 || (sourceHop <= activeHopStage && targetHop <= activeHopStage);
+    const frontierEdge = activeHopStage > 0 && Math.min(sourceHop, targetHop) === activeHopStage - 1 && Math.max(sourceHop, targetHop) === activeHopStage;
+    const opacity = activeHopStage < 0 ? .14 : frontierEdge ? .72 : activeEdge ? .15 : .025;
     ctx.beginPath();
     ctx.moveTo(start.x, start.y);
     ctx.lineTo(end.x, end.y);
     ctx.strokeStyle = activeGraph === "G2"
-      ? (inhibitory ? "rgba(239, 139, 112, .13)" : "rgba(94, 163, 222, .14)")
-      : "rgba(94, 163, 222, .15)";
-    ctx.lineWidth = .32 + Math.min(1.2, Math.log1p(weight) * .15);
+      ? (inhibitory ? `rgba(239, 139, 112, ${opacity})` : `rgba(94, 163, 222, ${opacity})`)
+      : `rgba(94, 163, 222, ${opacity})`;
+    ctx.lineWidth = frontierEdge ? 1.05 : .32 + Math.min(1.2, Math.log1p(weight) * .15);
     ctx.stroke();
   });
 
   ids.forEach((id) => {
     const point = positions.get(id);
     const sign = signs.get(id);
+    const distance = hopDistances.get(id) ?? Number.POSITIVE_INFINITY;
     const isInput = inputIds.has(id);
     const isOutput = outputIds.has(id);
-    const radius = isInput || isOutput ? 2.3 : 1.2;
+    const nodeRadius = isInput || isOutput || id === 810979 ? 2.3 : 1.2;
+    const activeNode = activeHopStage < 0 || distance <= activeHopStage;
     ctx.beginPath();
-    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = isInput ? "#e5b64e" : isOutput ? "#e77d5d" : sign < 0 && activeGraph === "G2" ? "#ec9075" : "#76b7eb";
-    ctx.globalAlpha = isInput || isOutput ? .95 : .78;
+    ctx.arc(point.x, point.y, nodeRadius, 0, Math.PI * 2);
+    ctx.fillStyle = id === 810979 ? "#f3c66a" : isInput ? "#e5b64e" : isOutput ? "#e77d5d" : sign < 0 && activeGraph === "G2" ? "#ec9075" : "#76b7eb";
+    ctx.globalAlpha = activeNode ? (isInput || isOutput || id === 810979 ? .98 : .84) : .12;
     ctx.fill();
+    if (activeHopStage >= 0 && activeNode && distance === activeHopStage) {
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, nodeRadius + 2.1, 0, Math.PI * 2);
+      ctx.strokeStyle = distance === 0 ? "#f3c66a" : distance === 1 ? "#87c5f7" : "#f2a18a";
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = .95;
+      ctx.stroke();
+    }
   });
   ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+function animateRotation(timestamp) {
+  rotationFrame = 0;
+  if (!rotationEnabled || pointerOverNetwork || document.hidden) return;
+  if (previousFrameTime) rotationAngle = (rotationAngle + Math.min(timestamp - previousFrameTime, 50) * .000055) % (Math.PI * 2);
+  previousFrameTime = timestamp;
+  drawNetwork();
+  rotationFrame = window.requestAnimationFrame(animateRotation);
+}
+
+function updateRotation() {
+  if (rotationFrame) window.cancelAnimationFrame(rotationFrame);
+  rotationFrame = 0;
+  previousFrameTime = 0;
+  if (rotationEnabled && !pointerOverNetwork && !document.hidden) {
+    rotationFrame = window.requestAnimationFrame(animateRotation);
+  } else {
+    drawNetwork();
+  }
+  syncRotationButton();
 }
 
 function connectRepositoryLinks() {
@@ -267,8 +386,10 @@ async function loadSiteData() {
     ]);
     if (!reportResponse.ok || !graphResponse.ok) throw new Error("Unable to load site data.");
     [reportData, graphData] = await Promise.all([reportResponse.json(), graphResponse.json()]);
+    hopDistances = findHopDistances(graphData);
     renderResults();
     drawNetwork();
+    updateRotation();
   } catch (error) {
     const chart = document.getElementById("results-chart");
     if (chart) chart.innerHTML = `<p class="chart-error">${COPY[locale].noResults}</p>`;
@@ -318,6 +439,32 @@ document.querySelectorAll(".graph-toggle").forEach((button) => {
   });
 });
 
+document.querySelectorAll(".hop-step").forEach((button) => {
+  button.addEventListener("click", () => {
+    hopTimers.forEach(window.clearTimeout);
+    hopTimers = [];
+    const stage = Number(button.dataset.hopStage);
+    const statusKey = stage === 0 ? "hopStatusSeed" : stage === 1 ? "hopStatusOne" : "hopStatusTwo";
+    setHopStage(stage, statusKey);
+  });
+});
+
+document.getElementById("hop-play").addEventListener("click", playHopAnimation);
+document.getElementById("rotation-toggle").addEventListener("click", () => {
+  rotationEnabled = !rotationEnabled;
+  updateRotation();
+});
+
+const networkPanel = document.querySelector(".hero-visual");
+networkPanel.addEventListener("pointerenter", () => {
+  pointerOverNetwork = true;
+  updateRotation();
+});
+networkPanel.addEventListener("pointerleave", () => {
+  pointerOverNetwork = false;
+  updateRotation();
+});
+document.addEventListener("visibilitychange", updateRotation);
 window.addEventListener("resize", drawNetwork, { passive: true });
 connectRepositoryLinks();
 translatePage();

@@ -60,6 +60,18 @@
               <button type="button" class="graph-toggle is-active" data-graph="G1" aria-pressed="true">G1</button>
               <button type="button" class="graph-toggle" data-graph="G2" aria-pressed="false">G2</button>
             </div>
+            <button class="rotation-toggle" id="rotation-toggle" type="button" aria-pressed="true"><span class="rotation-icon" aria-hidden="true">Ⅱ</span><span data-i18n="rotationPause">Pause rotation</span></button>
+          </div>
+          <div class="hop-panel">
+            <div class="hop-panel-top">
+              <button class="hop-play-button" id="hop-play" type="button"><span class="play-icon" aria-hidden="true">▶</span><span data-i18n="playHops">Animate one-hop to two-hop expansion</span></button>
+              <p class="hop-status" id="hop-status" aria-live="polite" data-i18n="hopStatusReady">From seed 810979. Layers show the undirected BFS used to select the subgraph.</p>
+            </div>
+            <div class="hop-stepper" role="group" aria-label="Select BFS hop layer" data-i18n-aria="hopGroupLabel">
+              <button type="button" class="hop-step" data-hop-stage="0" aria-pressed="false"><span data-i18n="hopSeed">Start</span><b>810979</b></button>
+              <button type="button" class="hop-step" data-hop-stage="1" aria-pressed="false"><span data-i18n="hopOne">1 hop</span><b>242</b></button>
+              <button type="button" class="hop-step" data-hop-stage="2" aria-pressed="false"><span data-i18n="hopTwo">2 hops</span><b>257</b></button>
+            </div>
           </div>
           <p class="visual-caption" data-i18n="visualCaption">500 neurons · 6,691 directed connections · 1 in 4 edges shown · deterministic layout</p>
         </div>
