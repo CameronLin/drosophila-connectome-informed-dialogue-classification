@@ -430,3 +430,115 @@ h1 { max-width: 710px; margin-bottom: 23px; font: 700 clamp(42px, 5vw, 68px)/1.0
   .reproduce-list p { font-size: 13px; }
   .citation-block p:last-child { font-size: 11px; }
 }
+
+/* Larger reading scale across the full page. */
+body { font-size: 18px; }
+.main-nav a, .header-github { font-size: 15px; }
+.wordmark-text { font-size: 12px; }
+.wordmark-text span { font-size: 10px; }
+.language-toggle { font-size: 13px; }
+.eyebrow, .section-index, .visual-topline, .network-label, .control-label, .chart-eyebrow, .repro-card-kicker { font-size: 12px; }
+.hero-description { font-size: 20px; }
+.button { font-size: 15px; }
+.hero-note { font-size: 15px; }
+.live-indicator, .network-label { font-size: 12px; }
+.network-center-label { font-size: 12px; }
+.network-center-label small { font-size: 11px; }
+.network-legend { font-size: 13px; }
+.segmented-control button { min-height: 34px; font-size: 13px; }
+.rotation-toggle, .hop-play-button { min-height: 36px; font-size: 13px; }
+.hop-status { font-size: 13px; }
+.hop-step span { font-size: 12px; }
+.hop-step b { font-size: 13px; }
+.visual-caption { font-size: 12px; line-height: 1.55; }
+.hero-bottomline { font-size: 11px; }
+.study-details { font-size: 17px; }
+.study-question p { font-size: 15px; }
+.brief-kicker { font-size: 12px; }
+.brief-number, .stat-foot { font-size: 12px; }
+.brief-grid p, .scope-grid p { font-size: 16px; }
+.stat-label { font-size: 16px; }
+.section-intro { font-size: 17px; }
+.pipeline-step h3 { font-size: 19px; }
+.pipeline-step p { min-height: 0; font-size: 16px; }
+.step-meta { font-size: 11px; line-height: 1.5; }
+.class-strip > span:first-child { font-size: 12px; }
+.class-strip > span:not(:first-child) { font-size: 13px; }
+.control-label, .chart-eyebrow { font-size: 12px; }
+.results-toolbar .segmented-control button { min-height: 38px; font-size: 14px; }
+.chart-heading h3 { font-size: 24px; }
+.chart-legend { font-size: 14px; }
+.chart-axis { margin-right: 112px; margin-left: 320px; font-size: 12px; }
+.chart-row { grid-template-columns: 220px minmax(0, 1fr); gap: 24px; }
+.chart-method { font-size: 15px; }
+.chart-method small { font-size: 12px; }
+.metric-line { grid-template-columns: 64px minmax(100px, 1fr) 100px; gap: 12px; }
+.metric-name, .metric-score { font-size: 12px; }
+.chart-caption, .result-caveat p, .interpretation-note, .results-footnote { font-size: 14px; }
+.finding-label { font-size: 12px; }
+.finding-card p, .original-test-summary p { font-size: 15px; }
+.macro-explainer { font-size: 14px; }
+.reproduce-list h3 { font-size: 18px; }
+.reproduce-list p { font-size: 16px; }
+.repro-python span, .repro-detail span, .repro-detail strong, .repro-detail code { font-size: 14px; }
+.repro-card-note { font-size: 13px; }
+.citation-block .section-index, .citation-block p:last-child { font-size: 14px; }
+.citation-links { font-size: 13px; }
+.scope-panel h3 { font-size: 22px; }
+.footer-mark { font-size: 14px; }
+.footer-mark span { font-size: 10px; }
+.footer-inner p, .back-to-top { font-size: 13px; }
+
+@media (max-width: 650px) {
+  body { font-size: 16px; }
+  .wordmark-text { font-size: 10px; }
+  .wordmark-text span { font-size: 10px; }
+  .header-github { font-size: 14px; }
+  .eyebrow, .section-index { font-size: 12px; }
+  .hero-description { font-size: 18px; }
+  .hero-note { align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .network-controls { flex-wrap: wrap; gap: 10px; }
+  .network-legend { width: 100%; font-size: 13px; }
+  .live-indicator, .network-label { font-size: 11px; }
+  .network-center-label { font-size: 11px; }
+  .network-center-label small { font-size: 10px; }
+  .rotation-toggle, .hop-play-button { min-height: 40px; font-size: 13px; }
+  .hop-status { font-size: 14px; }
+  .hop-step { min-height: 46px; }
+  .hop-step span, .hop-step b { font-size: 12px; }
+  .visual-caption { font-size: 11px; }
+  .hero-bottomline { font-size: 10px; }
+  .study-details { font-size: 16px; }
+  .study-question p { font-size: 15px; }
+  .brief-grid p, .scope-grid p { font-size: 15px; }
+  .stat-label { font-size: 14px; }
+  .stat-foot { font-size: 11px; }
+  .section-intro { font-size: 16px; }
+  .pipeline-step h3 { font-size: 19px; }
+  .pipeline-step p { font-size: 16px; }
+  .step-meta { font-size: 11px; }
+  .class-strip > span:first-child { font-size: 11px; }
+  .class-strip > span:not(:first-child) { font-size: 12px; }
+  .control-cluster { align-items: flex-start; }
+  .control-label { font-size: 12px; }
+  .results-toolbar .segmented-control button { min-height: 40px; padding-inline: 11px; font-size: 13px; }
+  .chart-heading h3 { font-size: 21px; }
+  .chart-legend { font-size: 13px; }
+  .chart-axis { margin-right: 100px; margin-left: 60px; font-size: 11px; }
+  .chart-row { grid-template-columns: 1fr; gap: 8px; }
+  .chart-method { font-size: 14px; }
+  .chart-method small { font-size: 12px; }
+  .metric-line { grid-template-columns: 52px minmax(40px, 1fr) 92px; gap: 8px; }
+  .metric-name, .metric-score { font-size: 11px; }
+  .chart-caption, .result-caveat p, .interpretation-note, .results-footnote { font-size: 13px; }
+  .finding-label { font-size: 11px; }
+  .finding-card p, .original-test-summary p { font-size: 14px; }
+  .macro-explainer { font-size: 13px; }
+  .reproduce-list h3 { font-size: 17px; }
+  .reproduce-list p { font-size: 15px; }
+  .repro-python span, .repro-detail span, .repro-detail strong, .repro-detail code { font-size: 13px; }
+  .repro-card-note { font-size: 12px; }
+  .citation-block .section-index, .citation-block p:last-child { font-size: 13px; }
+  .citation-links { font-size: 12px; }
+  .footer-inner p, .back-to-top { font-size: 12px; }
+}
