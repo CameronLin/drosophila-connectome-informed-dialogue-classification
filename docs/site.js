@@ -5,7 +5,7 @@ const COPY = {
     heroDescription: "A reproducibility study using synthetic Taiwanese 1999 customer-service dialogues to examine graph-informed text classification.",
     exploreResults: "Explore results", openRepository: "Open repository", syntheticNote: "Synthetic benchmark · not a real-world service evaluation",
     networkLabel: "SIGNED CONNECTOME SUBGRAPH", networkLive: "LIVE VIEW", inputNodes: "INPUT", outputNodes: "READOUT", networkToggleHint: "toggle below",
-    excitatory: "Excitatory", inhibitory: "Inhibitory", visualCaption: "500 neurons · 6,691 directed connections · 1 in 4 edges shown · deterministic circular layout",
+    excitatory: "Excitatory", inhibitory: "Inhibitory", visualCaption: "500 neurons · 6,691 directed connections · 1 in 6 edges shown · schematic, not anatomical",
     rotationPause: "Pause rotation", rotationResume: "Resume rotation", playHops: "Animate one-hop to two-hop expansion",
     hopGroupLabel: "Select BFS hop layer", hopSeed: "Start", hopOne: "1 hop", hopTwo: "2 hops",
     hopStatusReady: "From seed 810979. Layers show the undirected BFS used to select the subgraph.",
@@ -16,6 +16,9 @@ const COPY = {
     studyLead: "This project adapts the wiring of a fruit-fly central nervous system into a sparse computational graph, then uses that graph to transform text features and classify synthetic public-service calls.",
     studyDetail: "The experiment compares two graph variants: G1 treats every connection as excitatory; G2 assigns fixed signs from neurotransmitter labels. Message passing runs for two or four steps, with text embeddings and conventional models as references.",
     researchQuestion: "Does preserving signed connectome structure change classification quality across model depth?",
+    briefKicker: "THE PROJECT IN THREE PARTS", briefTaskTitle: "Classify a call", briefTaskBody: "Each synthetic transcript describes one municipal-service request. The model assigns it to one of five categories.",
+    briefGraphTitle: "Borrow the wiring", briefGraphBody: "A fixed 500-neuron subgraph from the MaleCNS connectome provides sparse paths that transform text features.",
+    briefTestTitle: "Compare carefully", briefTestBody: "G1/G2 signs and T=2/T=4 depths are compared with text-only baselines, using validation to select configurations.",
     statNeurons: "neurons in each subgraph", statEdges: "directed connections", statShared: "shared by G1 and G2", statCalls: "synthetic dialogues", statDimensions: "embedding dimensions",
     methodKicker: "METHOD", methodTitle: "From dialogue to graph readout.", methodIntro: "A compact pipeline separates language representation, graph propagation and classification.",
     step1Title: "Synthetic dialogues", step1Body: "1,000 generated transcripts across five municipal-service categories. A fixed split reserves 700 for training and 150 for validation.",
@@ -27,8 +30,13 @@ const COPY = {
     depthLabel: "MESSAGE-PASSING DEPTH", splitLabel: "DATA SPLIT", validationLabel: "Validation", testLabel: "Original test", chartEyebrow: "FIVE-CLASS CLASSIFICATION", metricMacroF1: "Macro-F1 score", referenceModel: "Reference",
     loadingResults: "Loading project results…", validationCaption: "Validation scores are mean ± sample SD across three seeds. Higher is better.",
     testCaption: "Original one-time test scores are reported as recorded. Baselines are single fitted models; graph models report the recorded seed mean ± SD.",
-    testCaveat: "The test split was evaluated once in the original experiment after model selection. The current reproduction reran training and validation; it did not reopen the test set.",
+    testCaveat: "Test values below are historical: the original study evaluated this split once after model selection; the current rerun covers training and validation only.",
     interpretationNote: "On validation, E5 logistic regression reached 0.953 Macro-F1. Graph-model results vary by objective, readout and depth; no single score captures the comparison.",
+    findingsTitle: "What the validation results show", findingBaselineLabel: "Strongest text baseline", findingBaselineBody: "E5 → Logistic regression · validation Macro-F1",
+    findingGraphLabel: "Best connectome setting", findingGraphBody: "T2 · G1 · Fly A (distance + SupCon) → SVM · mean across 3 seeds",
+    findingReadLabel: "How to read the gap", findingReadBody: "The top graph result is close to, but below, the strongest text-only validation baseline.",
+    originalTestLabel: "Original one-time test result", originalTestBody: "The selected T2 / G2 Fly A (distance + SupCon) → Fly B model scored 0.887 ± 0.018; the E5 → LDA → Logistic regression reference scored 0.891.",
+    macroExplainer: "Macro-F1 averages the F1 score of all five categories equally. Scores range from 0 to 1; the chart bars use the full scale.",
     resultFootnote: "Data: Claude-generated synthetic transcripts; automatic quality checks passed, no human review. Results do not estimate real-world Taipei 1999 service performance.", fullReportLink: "Read the full report ↗",
     reproduceKicker: "REPRODUCIBILITY", reproduceTitle: "Built to be retraced.", reproduceIntro: "The repository includes the scripts, dataset split, source hashes and reports needed to follow the experiment.",
     reproStep1Title: "Download and verify sources", reproStep1Body: "MaleCNS v1.0 and the pinned multilingual E5 snapshot are checked against recorded SHA-256 hashes.",
@@ -37,6 +45,9 @@ const COPY = {
     environmentLabel: "REPRODUCTION ENVIRONMENT", computeLabel: "Approx. disk space", runLabel: "Run the pipeline", readInstructions: "Read run instructions",
     runNote: "The full replay takes about 1.5–2 hours sequentially on the original setup.", sourcesKicker: "DATA & CITATIONS",
     citationText: "Connectome data: Berg et al., Cell (2026), MaleCNS v1.0, CC BY 4.0. The synthetic-dialogue taxonomy is based on Taipei City open-data categories. Glutamate sign choice follows Shiu et al., Nature (2024).",
+    scopeTitle: "What this project can tell us", scopeData: "The 1,000 dialogues are synthetic and passed automated checks only; no real 1999 calls or human-reviewed transcripts were used.",
+    scopeGraph: "The connectome supplies a fixed graph for computation. The animation is a schematic layout and does not simulate biological brain activity.",
+    scopeConclusion: "Results describe this small benchmark and its chosen model settings. They do not establish that connectomes improve real-world call classification.",
     footerMark: "CONNECTOME STUDY", footerText: "An independent computational experiment. Interpret findings within the limits of its synthetic data and reproduction scope.", backToTop: "Back to top",
     noResults: "Project result data could not be loaded. See the repository report for full tables.", nSeeds: "3 seeds", graphFree: "graph-independent", baseline: "baseline", connectomeBased: "connectome model",
     graphGroupLabel: "Choose graph variant", depthGroupLabel: "Select message passing depth", splitGroupLabel: "Select evaluation split", networkAria: "Rotating schematic of the 500-neuron subgraph. Use the controls to animate its one-hop and two-hop selection layers.", pageTitle: "Drosophila Connectome-Informed Dialogue Classification"
@@ -47,7 +58,7 @@ const COPY = {
     heroDescription: "使用合成的臺北 1999 客服對話，研究連接組圖結構如何參與文字分類，並整理完整重現流程。",
     exploreResults: "查看實驗結果", openRepository: "開啟程式庫", syntheticNote: "合成資料基準 · 不代表真實服務表現",
     networkLabel: "帶正負號的連接組子圖", networkLive: "即時圖示", inputNodes: "輸入點", outputNodes: "讀出點", networkToggleHint: "可在下方切換",
-    excitatory: "興奮性", inhibitory: "抑制性", visualCaption: "500 個神經元 · 6,691 條有向連接 · 顯示四分之一連線 · 確定性圓形排版",
+    excitatory: "興奮性", inhibitory: "抑制性", visualCaption: "500 個神經元 · 6,691 條有向連接 · 顯示六分之一連線 · 示意排版，非解剖位置",
     rotationPause: "暫停旋轉", rotationResume: "恢復旋轉", playHops: "播放一跳至二跳擴展",
     hopGroupLabel: "選擇 BFS 跳數層", hopSeed: "起點", hopOne: "一跳", hopTwo: "二跳",
     hopStatusReady: "從起點 810979 開始；動畫呈現子圖選取時的無向 BFS 層次。",
@@ -58,6 +69,9 @@ const COPY = {
     studyLead: "本專案將果蠅中樞神經系統的連線轉為稀疏計算圖，再以此圖轉換文字特徵，分類合成的公共服務通話。",
     studyDetail: "實驗比較兩種圖：G1 將所有連線視為興奮性；G2 則依神經傳導物質標籤固定正負號。訊號傳遞分別執行兩步或四步，並與文字嵌入及傳統模型比較。",
     researchQuestion: "保留連接組的正負號結構，會否隨傳遞深度改變分類品質？",
+    briefKicker: "專案分成三個部分", briefTaskTitle: "辨識來電類別", briefTaskBody: "每筆合成逐字稿描述一項市政服務需求，模型將它分到五種類別之一。",
+    briefGraphTitle: "借用神經連線", briefGraphBody: "從 MaleCNS 連接組選出的固定 500 神經元子圖，提供轉換文字特徵的稀疏路徑。",
+    briefTestTitle: "謹慎比較", briefTestBody: "比較 G1/G2 正負號與 T=2/T=4 深度，並以驗證集選擇設定，再與純文字基準比較。",
     statNeurons: "每個子圖的神經元數", statEdges: "條有向連接", statShared: "G1 與 G2 共用拓樸", statCalls: "筆合成對話", statDimensions: "文字向量維度",
     methodKicker: "方法", methodTitle: "從對話到圖上的分類讀出。", methodIntro: "流程分開處理文字表示、圖訊號傳遞與分類。",
     step1Title: "合成對話", step1Body: "1,000 筆逐字稿，涵蓋五種市政服務類別。固定切分為 700 筆訓練、150 筆驗證及 150 筆測試。",
@@ -69,8 +83,13 @@ const COPY = {
     depthLabel: "訊號傳遞深度", splitLabel: "資料切分", validationLabel: "驗證集", testLabel: "原始測試集", chartEyebrow: "五類分類", metricMacroF1: "Macro-F1 分數", referenceModel: "參考模型",
     loadingResults: "正在載入專案結果…", validationCaption: "驗證分數為三個隨機種子的平均值 ± 樣本標準差；分數越高越好。",
     testCaption: "原始的一次性測試分數依紀錄呈現。基準模型為單一訓練結果；圖模型顯示紀錄中的種子平均值 ± 標準差。",
-    testCaveat: "原始實驗在完成選模後只評估過一次測試集。本次重現重新執行訓練與驗證，沒有再次讀取測試集。",
+    testCaveat: "下方測試分數來自歷史紀錄：原始實驗在選模後只評估過一次；目前重跑只涵蓋訓練與驗證。",
     interpretationNote: "驗證集中，E5 邏輯迴歸的 Macro-F1 為 0.953。圖模型結果會隨訓練目標、讀出方式與傳遞深度而變，應查看完整比較。",
+    findingsTitle: "驗證結果告訴我們什麼", findingBaselineLabel: "最佳純文字基準", findingBaselineBody: "E5 → 邏輯迴歸 · 驗證集 Macro-F1",
+    findingGraphLabel: "最佳連接組設定", findingGraphBody: "T2 · G1 · Fly A（distance + SupCon）→ SVM · 三個隨機種子的平均值",
+    findingReadLabel: "如何理解差距", findingReadBody: "目前最佳圖模型接近最佳純文字驗證基準，但分數仍略低。",
+    originalTestLabel: "原始的一次性測試結果", originalTestBody: "原先選出的 T2 / G2 Fly A（distance + SupCon）→ Fly B 得分為 0.887 ± 0.018；E5 → LDA → 邏輯迴歸基準為 0.891。",
+    macroExplainer: "Macro-F1 將五種類別的 F1 等權平均，分數介於 0 至 1；圖表長條使用完整刻度。",
     resultFootnote: "資料為 Claude 生成的合成逐字稿，通過自動品質檢查但未經人工複核；結果不代表臺北 1999 真實業務表現。", fullReportLink: "閱讀完整報告 ↗",
     reproduceKicker: "可重現性", reproduceTitle: "每一步都有跡可循。", reproduceIntro: "程式庫包含執行腳本、固定資料切分、來源雜湊與結果報告，可依序重現實驗。",
     reproStep1Title: "下載並驗證來源", reproStep1Body: "MaleCNS v1.0 與固定版本的 multilingual E5 依記錄的 SHA-256 雜湊檢查。",
@@ -79,6 +98,9 @@ const COPY = {
     environmentLabel: "重現環境", computeLabel: "約需磁碟空間", runLabel: "執行流程", readInstructions: "閱讀執行說明",
     runNote: "依原始環境順序執行完整流程約需 1.5–2 小時。", sourcesKicker: "資料與引用",
     citationText: "連接組資料：Berg 等人，Cell（2026），MaleCNS v1.0，CC BY 4.0。合成對話分類參考臺北市開放資料；麩胺酸正負號設定參考 Shiu 等人，Nature（2024）。",
+    scopeTitle: "這項研究能說明什麼", scopeData: "1,000 筆對話均為合成資料，只通過自動檢查；沒有使用真實 1999 來電或人工審閱的逐字稿。",
+    scopeGraph: "連接組在此提供固定的計算圖。動畫是示意排版，並未模擬生物大腦活動。",
+    scopeConclusion: "結果僅描述這個小型基準及其模型設定，無法證明連接組能改善真實來電分類。",
     footerMark: "連接組研究", footerText: "本專案為獨立計算實驗，結果應依合成資料與重現範圍審慎解讀。", backToTop: "回到頂端",
     noResults: "無法載入專案結果，完整數值請見程式庫報告。", nSeeds: "3 個種子", graphFree: "不使用圖結構", baseline: "基準模型", connectomeBased: "連接組模型",
     graphGroupLabel: "選擇圖結構版本", depthGroupLabel: "選擇訊號傳遞深度", splitGroupLabel: "選擇評估資料切分", networkAria: "500 神經元子圖的旋轉示意圖。可使用控制項播放一跳及二跳選取層次。", pageTitle: "果蠅連接組引導的合成對話分類研究"
@@ -109,11 +131,8 @@ let activeSplit = "validation";
 let activeGraph = "G1";
 let activeHopStage = -1;
 let activeHopStatusKey = "hopStatusReady";
-let rotationAngle = 0;
 let rotationEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let pointerOverNetwork = false;
-let rotationFrame = 0;
-let previousFrameTime = 0;
 let hopTimers = [];
 
 function translatePage() {
@@ -156,8 +175,9 @@ function updateHopStatus() {
 function setHopStage(stage, statusKey) {
   activeHopStage = stage;
   activeHopStatusKey = statusKey;
+  const rotor = document.getElementById("network-rotor");
+  if (rotor) rotor.dataset.hopStage = String(stage);
   updateHopStatus();
-  drawNetwork();
 }
 
 function playHopAnimation() {
@@ -232,14 +252,6 @@ function renderResults() {
   caption.textContent = activeSplit === "validation" ? COPY[locale].validationCaption : COPY[locale].testCaption;
 }
 
-function seededUnit(value) {
-  let number = value >>> 0;
-  number = Math.imul(number ^ (number >>> 16), 0x7feb352d);
-  number = Math.imul(number ^ (number >>> 15), 0x846ca68b);
-  number ^= number >>> 16;
-  return (number >>> 0) / 4294967296;
-}
-
 function findHopDistances(graph) {
   const adjacency = new Map(graph.node_ids.map((id) => [id, new Set()]));
   graph.edges.forEach(([source, target]) => {
@@ -261,110 +273,60 @@ function findHopDistances(graph) {
   return distances;
 }
 
-function drawNetwork() {
-  const canvas = document.getElementById("network-canvas");
-  if (!canvas || !graphData) return;
-  const bounds = canvas.getBoundingClientRect();
-  if (!bounds.width || !bounds.height) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const pixelWidth = Math.round(bounds.width * dpr);
-  const pixelHeight = Math.round(bounds.height * dpr);
-  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-    canvas.width = pixelWidth;
-    canvas.height = pixelHeight;
-  }
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, bounds.width, bounds.height);
-  const cx = bounds.width / 2;
-  const cy = bounds.height / 2;
-  const radius = Math.min(bounds.width * .43, bounds.height * .46);
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(rotationAngle);
-  ctx.translate(-cx, -cy);
-
-  const ids = graphData.node_ids;
-  const signs = new Map(graphData.node_signs.map(([id, sign]) => [id, activeGraph === "G1" ? 1 : sign]));
+function buildNetworkSvg() {
+  const svg = document.getElementById("network-svg");
+  if (!svg || !graphData) return;
+  const width = 500;
+  const height = 320;
+  const cx = width / 2;
+  const cy = height / 2;
+  const radius = 146;
+  const signs = new Map(graphData.node_signs);
   const inputIds = new Set(graphData.input_node_ids);
   const outputIds = new Set(graphData.output_node_ids);
   const positions = new Map();
-  ids.forEach((id, index) => {
+
+  graphData.node_ids.forEach((id, index) => {
     const angle = index * 2.399963229728653;
-    const radial = Math.sqrt((index + .5) / ids.length);
-    const jitter = (seededUnit(id) - .5) * .08;
+    const radial = Math.sqrt((index + .5) / graphData.node_ids.length);
     positions.set(id, {
-      x: cx + Math.cos(angle) * radius * (radial + jitter),
-      y: cy + Math.sin(angle) * radius * (radial + jitter)
+      x: cx + Math.cos(angle) * radius * radial,
+      y: cy + Math.sin(angle) * radius * radial
     });
   });
 
-  const sampleStride = 4;
+  const edgeMarkup = [];
+  const sampleStride = 6;
   graphData.edges.forEach(([source, target, weight], index) => {
     if (index % sampleStride !== 0) return;
     const start = positions.get(source);
     const end = positions.get(target);
     if (!start || !end) return;
-    const inhibitory = signs.get(source) < 0;
-    const sourceHop = hopDistances.get(source) ?? Number.POSITIVE_INFINITY;
-    const targetHop = hopDistances.get(target) ?? Number.POSITIVE_INFINITY;
-    const activeEdge = activeHopStage < 0 || (sourceHop <= activeHopStage && targetHop <= activeHopStage);
-    const frontierEdge = activeHopStage > 0 && Math.min(sourceHop, targetHop) === activeHopStage - 1 && Math.max(sourceHop, targetHop) === activeHopStage;
-    const opacity = activeHopStage < 0 ? .14 : frontierEdge ? .72 : activeEdge ? .15 : .025;
-    ctx.beginPath();
-    ctx.moveTo(start.x, start.y);
-    ctx.lineTo(end.x, end.y);
-    ctx.strokeStyle = activeGraph === "G2"
-      ? (inhibitory ? `rgba(239, 139, 112, ${opacity})` : `rgba(94, 163, 222, ${opacity})`)
-      : `rgba(94, 163, 222, ${opacity})`;
-    ctx.lineWidth = frontierEdge ? 1.05 : .32 + Math.min(1.2, Math.log1p(weight) * .15);
-    ctx.stroke();
+    const sourceHop = hopDistances.get(source) ?? -1;
+    const targetHop = hopDistances.get(target) ?? -1;
+    const minHop = Math.min(sourceHop, targetHop);
+    const maxHop = Math.max(sourceHop, targetHop);
+    const frontier = maxHop === minHop + 1 && maxHop <= 2 ? maxHop : 0;
+    const weightScale = (.38 + Math.min(.5, Math.log1p(weight) * .06)).toFixed(2);
+    edgeMarkup.push(`<line class="network-edge" x1="${start.x.toFixed(2)}" y1="${start.y.toFixed(2)}" x2="${end.x.toFixed(2)}" y2="${end.y.toFixed(2)}" stroke-width="${weightScale}" data-sign="${signs.get(source) ?? 1}" data-frontier="${frontier}"/>`);
   });
 
-  ids.forEach((id) => {
+  const nodeMarkup = graphData.node_ids.map((id) => {
     const point = positions.get(id);
-    const sign = signs.get(id);
-    const distance = hopDistances.get(id) ?? Number.POSITIVE_INFINITY;
-    const isInput = inputIds.has(id);
-    const isOutput = outputIds.has(id);
-    const nodeRadius = isInput || isOutput || id === 810979 ? 2.3 : 1.2;
-    const activeNode = activeHopStage < 0 || distance <= activeHopStage;
-    ctx.beginPath();
-    ctx.arc(point.x, point.y, nodeRadius, 0, Math.PI * 2);
-    ctx.fillStyle = id === 810979 ? "#f3c66a" : isInput ? "#e5b64e" : isOutput ? "#e77d5d" : sign < 0 && activeGraph === "G2" ? "#ec9075" : "#76b7eb";
-    ctx.globalAlpha = activeNode ? (isInput || isOutput || id === 810979 ? .98 : .84) : .12;
-    ctx.fill();
-    if (activeHopStage >= 0 && activeNode && distance === activeHopStage) {
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, nodeRadius + 2.1, 0, Math.PI * 2);
-      ctx.strokeStyle = distance === 0 ? "#f3c66a" : distance === 1 ? "#87c5f7" : "#f2a18a";
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = .95;
-      ctx.stroke();
-    }
-  });
-  ctx.globalAlpha = 1;
-  ctx.restore();
-}
+    const role = id === 810979 ? "seed" : inputIds.has(id) ? "input" : outputIds.has(id) ? "output" : "internal";
+    const distance = hopDistances.get(id) ?? -1;
+    const radiusValue = role === "internal" ? 1.45 : 2.5;
+    return `<circle class="network-node" cx="${point.x.toFixed(2)}" cy="${point.y.toFixed(2)}" r="${radiusValue}" data-role="${role}" data-sign="${signs.get(id) ?? 1}" data-hop="${distance}"/>`;
+  }).join("");
 
-function animateRotation(timestamp) {
-  rotationFrame = 0;
-  if (!rotationEnabled || pointerOverNetwork || document.hidden) return;
-  if (previousFrameTime) rotationAngle = (rotationAngle + Math.min(timestamp - previousFrameTime, 50) * .000055) % (Math.PI * 2);
-  previousFrameTime = timestamp;
-  drawNetwork();
-  rotationFrame = window.requestAnimationFrame(animateRotation);
+  svg.dataset.graph = activeGraph;
+  svg.innerHTML = `<g id="network-rotor" class="network-rotor" data-hop-stage="${activeHopStage}">${edgeMarkup.join("")}${nodeMarkup}</g>`;
 }
 
 function updateRotation() {
-  if (rotationFrame) window.cancelAnimationFrame(rotationFrame);
-  rotationFrame = 0;
-  previousFrameTime = 0;
-  if (rotationEnabled && !pointerOverNetwork && !document.hidden) {
-    rotationFrame = window.requestAnimationFrame(animateRotation);
-  } else {
-    drawNetwork();
-  }
+  const panel = document.querySelector(".hero-visual");
+  const paused = !rotationEnabled || pointerOverNetwork || document.hidden;
+  panel?.classList.toggle("is-rotation-paused", paused);
   syncRotationButton();
 }
 
@@ -388,13 +350,13 @@ async function loadSiteData() {
     [reportData, graphData] = await Promise.all([reportResponse.json(), graphResponse.json()]);
     hopDistances = findHopDistances(graphData);
     renderResults();
-    drawNetwork();
+    buildNetworkSvg();
     updateRotation();
   } catch (error) {
     const chart = document.getElementById("results-chart");
     if (chart) chart.innerHTML = `<p class="chart-error">${COPY[locale].noResults}</p>`;
-    const canvas = document.getElementById("network-canvas");
-    if (canvas) canvas.setAttribute("aria-label", COPY[locale].noResults);
+    const svg = document.getElementById("network-svg");
+    if (svg) svg.setAttribute("aria-label", COPY[locale].noResults);
   }
 }
 
@@ -435,7 +397,8 @@ document.querySelectorAll(".graph-toggle").forEach((button) => {
       item.classList.toggle("is-active", selected);
       item.setAttribute("aria-pressed", String(selected));
     });
-    drawNetwork();
+    const svg = document.getElementById("network-svg");
+    if (svg) svg.dataset.graph = activeGraph;
   });
 });
 
@@ -465,7 +428,6 @@ networkPanel.addEventListener("pointerleave", () => {
   updateRotation();
 });
 document.addEventListener("visibilitychange", updateRotation);
-window.addEventListener("resize", drawNetwork, { passive: true });
 connectRepositoryLinks();
 translatePage();
 loadSiteData();

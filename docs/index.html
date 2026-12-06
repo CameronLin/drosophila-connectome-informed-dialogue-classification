@@ -39,17 +39,17 @@
             <span data-i18n="heroTitleB">informed dialogue</span><br>
             <span class="title-accent" data-i18n="heroTitleC">classification.</span>
           </h1>
-          <p class="hero-description" data-i18n="heroDescription">A reproducibility study using synthetic Taiwanese 1999 customer-service dialogues to examine graph-informed text classification.</p>
+          <p class="hero-description" data-i18n="heroDescription">A reproducible experiment that uses a fruit-fly connectome as a sparse graph model for classifying synthetic Taiwanese municipal-service dialogues.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#results"><span data-i18n="exploreResults">Explore results</span><span aria-hidden="true">↓</span></a>
             <a class="button button-quiet" data-repo-link href="https://github.com/" target="_blank" rel="noreferrer"><span data-i18n="openRepository">Open repository</span><span aria-hidden="true">↗</span></a>
           </div>
           <p class="hero-note"><span class="note-mark">i</span><span data-i18n="syntheticNote">Synthetic benchmark · not a real-world service evaluation</span></p>
         </div>
-        <div class="hero-visual" aria-label="Schematic visualization of the 500-neuron subgraph" data-i18n-aria="networkAria">
+        <div class="hero-visual" role="group" aria-label="Schematic visualization of the 500-neuron subgraph" data-i18n-aria="networkAria">
           <div class="visual-topline"><span data-i18n="networkLabel">SIGNED CONNECTOME SUBGRAPH</span><span class="live-indicator"><i></i><span data-i18n="networkLive">LIVE VIEW</span></span></div>
           <div class="network-frame">
-            <canvas id="network-canvas" aria-hidden="true"></canvas>
+            <svg id="network-svg" class="network-svg" viewBox="0 0 500 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
             <div class="network-label network-label-left"><span></span><span data-i18n="inputNodes">INPUT</span></div>
             <div class="network-label network-label-right"><span data-i18n="outputNodes">READOUT</span><span></span></div>
             <div class="network-center-label"><span>G1 <b>↔</b> G2</span><small data-i18n="networkToggleHint">toggle below</small></div>
@@ -73,7 +73,7 @@
               <button type="button" class="hop-step" data-hop-stage="2" aria-pressed="false"><span data-i18n="hopTwo">2 hops</span><b>257</b></button>
             </div>
           </div>
-          <p class="visual-caption" data-i18n="visualCaption">500 neurons · 6,691 directed connections · 1 in 4 edges shown · deterministic layout</p>
+          <p class="visual-caption" data-i18n="visualCaption">500 neurons · 6,691 directed connections · 1 in 6 edges shown · schematic, not anatomical</p>
         </div>
         <div class="hero-bottomline">
           <span data-i18n="projectIdentifier">TAIPEI 1999 · DATASET V2.0.0</span>
@@ -92,6 +92,14 @@
           <div class="study-details">
             <p data-i18n="studyDetail">The experiment compares two graph variants: G1 treats every connection as excitatory; G2 assigns fixed signs from neurotransmitter labels. Message passing runs for two or four steps, with text embeddings and conventional models as references.</p>
             <div class="study-question"><span>?</span><p data-i18n="researchQuestion">Does preserving signed connectome structure change classification quality across model depth?</p></div>
+          </div>
+        </div>
+        <div class="project-brief">
+          <p class="brief-kicker" data-i18n="briefKicker">THE PROJECT IN THREE PARTS</p>
+          <div class="brief-grid">
+            <article><span class="brief-number">01 / TASK</span><h3 data-i18n="briefTaskTitle">Classify a call</h3><p data-i18n="briefTaskBody">Each synthetic transcript describes one municipal-service request. The model assigns it to one of five categories.</p></article>
+            <article><span class="brief-number">02 / GRAPH</span><h3 data-i18n="briefGraphTitle">Borrow the wiring</h3><p data-i18n="briefGraphBody">A fixed 500-neuron subgraph from the MaleCNS connectome provides the sparse paths that transform text features.</p></article>
+            <article><span class="brief-number">03 / TEST</span><h3 data-i18n="briefTestTitle">Compare carefully</h3><p data-i18n="briefTestBody">G1/G2 signs and T=2/T=4 depths are compared with text-only baselines, using validation to select configurations.</p></article>
           </div>
         </div>
         <div class="stat-grid" aria-label="Project at a glance">
@@ -150,9 +158,19 @@
             <div class="chart-axis" aria-hidden="true"><span>0.00</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div>
             <div id="results-chart" class="results-chart" aria-live="polite"><p class="loading-message" data-i18n="loadingResults">Loading project results…</p></div>
             <p class="chart-caption" id="chart-caption" data-i18n="validationCaption">Validation scores are mean ± sample SD across three seeds. Higher is better.</p>
-            <div class="result-caveat"><span class="caveat-icon">!</span><p data-i18n="testCaveat">The test split was evaluated once in the original experiment after model selection. The current reproduction reran training and validation; it did not reopen the test set.</p></div>
+            <div class="result-caveat"><span class="caveat-icon">!</span><p data-i18n="testCaveat">Test values below are historical: the original study evaluated this split once after model selection; the current rerun covers training and validation only.</p></div>
             <p class="interpretation-note" data-i18n="interpretationNote">On validation, E5 logistic regression reached 0.953 Macro-F1. Graph-model results vary by objective, readout and depth; no single score captures the comparison.</p>
           </div>
+          <section class="findings" aria-labelledby="findings-title">
+            <h3 id="findings-title" class="findings-title" data-i18n="findingsTitle">What the validation results show</h3>
+            <div class="finding-grid">
+              <article class="finding-card finding-reference"><span class="finding-label" data-i18n="findingBaselineLabel">Strongest text baseline</span><strong>0.953</strong><p data-i18n="findingBaselineBody">E5 → Logistic regression · validation Macro-F1</p></article>
+              <article class="finding-card finding-connectome"><span class="finding-label" data-i18n="findingGraphLabel">Best connectome setting</span><strong>0.938 <small>± 0.016</small></strong><p data-i18n="findingGraphBody">T2 · G1 · Fly A (distance + SupCon) → SVM · mean across 3 seeds</p></article>
+              <article class="finding-card finding-interpretation"><span class="finding-label" data-i18n="findingReadLabel">How to read the gap</span><strong>0.015</strong><p data-i18n="findingReadBody">The top graph result is close to, but below, the strongest text-only validation baseline.</p></article>
+            </div>
+            <div class="original-test-summary"><span class="finding-label" data-i18n="originalTestLabel">Original one-time test result</span><p data-i18n="originalTestBody">The selected T2 / G2 Fly A (distance + SupCon) → Fly B model scored 0.887 ± 0.018; the E5 → LDA → Logistic regression reference scored 0.891.</p></div>
+            <p class="macro-explainer" data-i18n="macroExplainer">Macro-F1 averages the F1 score of all five categories equally. Scores range from 0 to 1; the chart bars use the full scale.</p>
+          </section>
           <div class="results-footnote"><span data-i18n="resultFootnote">Data: synthetic transcripts, automatic quality checks passed; no human review. Results do not estimate real-world Taipei 1999 service performance.</span><a data-repo-path="reference/REPORT_RESULTS.md" data-i18n="fullReportLink" href="https://github.com/">Read the full report ↗</a></div>
         </div>
       </section>
@@ -178,6 +196,14 @@
           <div><p class="section-index" data-i18n="sourcesKicker">DATA & CITATIONS</p><p data-i18n="citationText">Connectome data: Berg et al., Cell (2026), MaleCNS v1.0, CC BY 4.0. The synthetic-dialogue taxonomy is based on Taipei City open-data categories. Glutamate sign choice follows Shiu et al., Nature (2024).</p></div>
           <div class="citation-links"><a href="https://doi.org/10.1016/j.cell.2026.08.015" target="_blank" rel="noreferrer">Berg et al. ↗</a><a href="https://doi.org/10.1038/s41586-024-07763-9" target="_blank" rel="noreferrer">Shiu et al. ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0 ↗</a></div>
         </div>
+        <aside class="scope-panel" aria-labelledby="scope-title">
+          <h3 id="scope-title" data-i18n="scopeTitle">What this project can tell us</h3>
+          <div class="scope-grid">
+            <p data-i18n="scopeData">The 1,000 dialogues are synthetic and passed automated checks only; no real 1999 calls or human-reviewed transcripts were used.</p>
+            <p data-i18n="scopeGraph">The connectome supplies a fixed graph for computation. The animation is a schematic layout and does not simulate biological brain activity.</p>
+            <p data-i18n="scopeConclusion">Results describe this small benchmark and its chosen model settings. They do not establish that connectomes improve real-world call classification.</p>
+          </div>
+        </aside>
       </section>
     </main>
 
